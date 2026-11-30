@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "ticker": "426020",
   "fund_id": "5",
   "name": "TIME 미국S&P500액티브",
-  "count": 62,
+  "count": 63,
   "holdings": [
     {
       "isin": "",
@@ -12,7 +12,7 @@
       "ticker": "ESZ6",
       "weight": 8.71,
       "shares": 0.0,
-      "amount": 48308667.0,
+      "amount": 48135969.0,
       "price": null,
       "is_cash": false,
       "key": "ESZ6 INDEX"
@@ -24,37 +24,37 @@
       "ticker": "SPY",
       "weight": 8.5,
       "shares": 49.0,
-      "amount": 47153341.0,
+      "amount": 46984773.0,
       "price": null,
       "is_cash": false,
       "key": "SPY US EQUITY",
-      "price_usd": 716.7
+      "price_usd": 728.32
     },
     {
       "isin": "",
       "name": "Apple Inc",
       "code": "AAPL US EQUITY",
       "ticker": "AAPL",
-      "weight": 6.54,
-      "shares": 76.0,
-      "amount": 36285232.0,
+      "weight": 6.89,
+      "shares": 80.0,
+      "amount": 38058438.0,
       "price": null,
       "is_cash": false,
       "key": "AAPL US EQUITY",
-      "price_usd": 355.58
+      "price_usd": 358.54
     },
     {
       "isin": "",
       "name": "Microsoft Corp",
       "code": "MSFT US EQUITY",
       "ticker": "MSFT",
-      "weight": 6.17,
-      "shares": 52.0,
-      "amount": 34207108.0,
+      "weight": 6.29,
+      "shares": 53.0,
+      "amount": 34740299.0,
       "price": null,
       "is_cash": false,
       "key": "MSFT US EQUITY",
-      "price_usd": 489.93
+      "price_usd": 492.85
     },
     {
       "isin": "",
@@ -63,11 +63,11 @@
       "ticker": "NVDA",
       "weight": 4.88,
       "shares": 135.0,
-      "amount": 27062789.0,
+      "amount": 26966043.0,
       "price": null,
       "is_cash": false,
       "key": "NVDA US EQUITY",
-      "price_usd": 149.3
+      "price_usd": 150.49
     },
     {
       "isin": "",
@@ -76,11 +76,11 @@
       "ticker": "GOOGL",
       "weight": 4.83,
       "shares": 73.0,
-      "amount": 26768470.0,
+      "amount": 26672775.0,
       "price": null,
       "is_cash": false,
       "key": "GOOGL US EQUITY",
-      "price_usd": 273.1
+      "price_usd": 274.96
     },
     {
       "isin": "",
@@ -89,7 +89,7 @@
       "ticker": "BRK/B",
       "weight": 3.65,
       "shares": 26.0,
-      "amount": 20224177.0,
+      "amount": 20151877.0,
       "price": null,
       "is_cash": false,
       "key": "BRK/B US EQUITY"
@@ -101,23 +101,11 @@
       "ticker": "AMZN",
       "weight": 3.37,
       "shares": 57.0,
-      "amount": 18707181.0,
+      "amount": 18640305.0,
       "price": null,
       "is_cash": false,
       "key": "AMZN US EQUITY",
-      "price_usd": 244.43
-    },
-    {
-      "isin": "",
-      "name": "현금",
-      "code": "",
-      "ticker": "",
-      "weight": 3.25,
-      "shares": 18007975.0,
-      "amount": 18007975.0,
-      "price": null,
-      "is_cash": true,
-      "key": "현금"
+      "price_usd": 254.12
     },
     {
       "isin": "",
@@ -126,11 +114,24 @@
       "ticker": "META",
       "weight": 2.51,
       "shares": 17.0,
-      "amount": 13921288.0,
+      "amount": 13871521.0,
       "price": null,
       "is_cash": false,
       "key": "META US EQUITY",
-      "price_usd": 609.89
+      "price_usd": 628.96
+    },
+    {
+      "isin": "",
+      "name": "Tesla Inc",
+      "code": "TSLA US EQUITY",
+      "ticker": "TSLA",
+      "weight": 2.48,
+      "shares": 27.0,
+      "amount": 13731911.0,
+      "price": null,
+      "is_cash": false,
+      "key": "TSLA US EQUITY",
+      "price_usd": 400.0
     },
     {
       "isin": "",
@@ -139,11 +140,11 @@
       "ticker": "LLY",
       "weight": 2.36,
       "shares": 7.0,
-      "amount": 13085336.0,
+      "amount": 13038557.0,
       "price": null,
       "is_cash": false,
       "key": "LLY US EQUITY",
-      "price_usd": 1392.22
+      "price_usd": 1392.38
     },
     {
       "isin": "",
@@ -152,37 +153,24 @@
       "ticker": "AVGO",
       "weight": 2.33,
       "shares": 32.0,
-      "amount": 12926871.0,
+      "amount": 12880659.0,
       "price": null,
       "is_cash": false,
       "key": "AVGO US EQUITY",
-      "price_usd": 300.86
+      "price_usd": 312.34
     },
     {
       "isin": "",
       "name": "Chevron Corp",
       "code": "CVX US EQUITY",
       "ticker": "CVX",
-      "weight": 2.2,
-      "shares": 43.0,
-      "amount": 12179430.0,
+      "weight": 2.25,
+      "shares": 44.0,
+      "amount": 12418120.0,
       "price": null,
       "is_cash": false,
       "key": "CVX US EQUITY",
-      "price_usd": 210.95
-    },
-    {
-      "isin": "",
-      "name": "Tesla Inc",
-      "code": "TSLA US EQUITY",
-      "ticker": "TSLA",
-      "weight": 2.03,
-      "shares": 22.0,
-      "amount": 11229107.0,
-      "price": null,
-      "is_cash": false,
-      "key": "TSLA US EQUITY",
-      "price_usd": 380.14
+      "price_usd": 212.45
     },
     {
       "isin": "",
@@ -191,11 +179,11 @@
       "ticker": "JNJ",
       "weight": 1.99,
       "shares": 30.0,
-      "amount": 11034577.0,
+      "amount": 10995129.0,
       "price": null,
       "is_cash": false,
       "key": "JNJ US EQUITY",
-      "price_usd": 273.94
+      "price_usd": 275.51
     },
     {
       "isin": "",
@@ -204,24 +192,36 @@
       "ticker": "TSM",
       "weight": 1.99,
       "shares": 24.0,
-      "amount": 11031838.0,
+      "amount": 10992400.0,
       "price": null,
       "is_cash": false,
       "key": "TSM US EQUITY",
-      "price_usd": 342.34
+      "price_usd": 353.34
     },
     {
       "isin": "",
       "name": "Advanced Micro Devices Inc",
       "code": "AMD US EQUITY",
       "ticker": "AMD",
-      "weight": 1.77,
-      "shares": 18.0,
-      "amount": 9813176.0,
+      "weight": 1.87,
+      "shares": 19.0,
+      "amount": 10321323.0,
       "price": null,
       "is_cash": false,
       "key": "AMD US EQUITY",
-      "price_usd": 406.03
+      "price_usd": 424.54
+    },
+    {
+      "isin": "",
+      "name": "현금",
+      "code": "",
+      "ticker": "",
+      "weight": 1.7,
+      "shares": 9419029.0,
+      "amount": 9419029.0,
+      "price": null,
+      "is_cash": true,
+      "key": "현금"
     },
     {
       "isin": "",
@@ -230,11 +230,11 @@
       "ticker": "KO",
       "weight": 1.56,
       "shares": 66.0,
-      "amount": 8648250.0,
+      "amount": 8617333.0,
       "price": null,
       "is_cash": false,
       "key": "KO US EQUITY",
-      "price_usd": 97.59
+      "price_usd": 97.4
     },
     {
       "isin": "",
@@ -243,11 +243,11 @@
       "ticker": "V",
       "weight": 1.54,
       "shares": 15.0,
-      "amount": 8547426.0,
+      "amount": 8516870.0,
       "price": null,
       "is_cash": false,
       "key": "V US EQUITY",
-      "price_usd": 424.39
+      "price_usd": 429.56
     },
     {
       "isin": "",
@@ -256,11 +256,11 @@
       "ticker": "JPM",
       "weight": 1.53,
       "shares": 20.0,
-      "amount": 8505735.0,
+      "amount": 8475328.0,
       "price": null,
       "is_cash": false,
       "key": "JPM US EQUITY",
-      "price_usd": 316.74
+      "price_usd": 322.96
     },
     {
       "isin": "",
@@ -269,11 +269,11 @@
       "ticker": "XLV",
       "weight": 1.47,
       "shares": 33.0,
-      "amount": 8138695.0,
+      "amount": 8109600.0,
       "price": null,
       "is_cash": false,
       "key": "XLV US EQUITY",
-      "price_usd": 183.68
+      "price_usd": 184.2
     },
     {
       "isin": "",
@@ -282,11 +282,11 @@
       "ticker": "LIN",
       "weight": 1.4,
       "shares": 11.0,
-      "amount": 7748332.0,
+      "amount": 7720632.0,
       "price": null,
       "is_cash": false,
       "key": "LIN US EQUITY",
-      "price_usd": 524.61
+      "price_usd": 532.61
     },
     {
       "isin": "",
@@ -295,11 +295,11 @@
       "ticker": "PLTR",
       "weight": 1.39,
       "shares": 35.0,
-      "amount": 7687830.0,
+      "amount": 7660347.0,
       "price": null,
       "is_cash": false,
       "key": "PLTR US EQUITY",
-      "price_usd": 163.59
+      "price_usd": 172.17
     },
     {
       "isin": "",
@@ -308,11 +308,11 @@
       "ticker": "SBUX",
       "weight": 1.07,
       "shares": 41.0,
-      "amount": 5931162.0,
+      "amount": 5909959.0,
       "price": null,
       "is_cash": false,
       "key": "SBUX US EQUITY",
-      "price_usd": 107.74
+      "price_usd": 108.8
     },
     {
       "isin": "",
@@ -321,11 +321,11 @@
       "ticker": "XLP",
       "weight": 1.05,
       "shares": 47.0,
-      "amount": 5824766.0,
+      "amount": 5803943.0,
       "price": null,
       "is_cash": false,
       "key": "XLP US EQUITY",
-      "price_usd": 92.3
+      "price_usd": 92.68
     },
     {
       "isin": "",
@@ -334,11 +334,11 @@
       "ticker": "MA",
       "weight": 0.96,
       "shares": 6.0,
-      "amount": 5316850.0,
+      "amount": 5297843.0,
       "price": null,
       "is_cash": false,
       "key": "MA US EQUITY",
-      "price_usd": 659.97
+      "price_usd": 666.96
     },
     {
       "isin": "",
@@ -347,11 +347,11 @@
       "ticker": "XOM",
       "weight": 0.92,
       "shares": 24.0,
-      "amount": 5094096.0,
+      "amount": 5075885.0,
       "price": null,
       "is_cash": false,
       "key": "XOM US EQUITY",
-      "price_usd": 158.08
+      "price_usd": 160.18
     },
     {
       "isin": "",
@@ -360,11 +360,11 @@
       "ticker": "PEP",
       "weight": 0.87,
       "shares": 25.0,
-      "amount": 4831370.0,
+      "amount": 4814098.0,
       "price": null,
       "is_cash": false,
       "key": "PEP US EQUITY",
-      "price_usd": 143.93
+      "price_usd": 144.6
     },
     {
       "isin": "",
@@ -373,11 +373,11 @@
       "ticker": "PANW",
       "weight": 0.86,
       "shares": 10.0,
-      "amount": 4781891.0,
+      "amount": 4764797.0,
       "price": null,
       "is_cash": false,
       "key": "PANW US EQUITY",
-      "price_usd": 356.14
+      "price_usd": 366.76
     },
     {
       "isin": "",
@@ -386,11 +386,11 @@
       "ticker": "TXN",
       "weight": 0.85,
       "shares": 13.0,
-      "amount": 4716193.0,
+      "amount": 4699333.0,
       "price": null,
       "is_cash": false,
       "key": "TXN US EQUITY",
-      "price_usd": 270.19
+      "price_usd": 281.85
     },
     {
       "isin": "",
@@ -399,11 +399,11 @@
       "ticker": "MRK",
       "weight": 0.85,
       "shares": 25.0,
-      "amount": 4709184.0,
+      "amount": 4692349.0,
       "price": null,
       "is_cash": false,
       "key": "MRK US EQUITY",
-      "price_usd": 140.29
+      "price_usd": 141.32
     },
     {
       "isin": "",
@@ -412,11 +412,11 @@
       "ticker": "COST",
       "weight": 0.79,
       "shares": 3.0,
-      "amount": 4377779.0,
+      "amount": 4362129.0,
       "price": null,
       "is_cash": false,
       "key": "COST US EQUITY",
-      "price_usd": 1086.81
+      "price_usd": 1097.81
     },
     {
       "isin": "",
@@ -425,24 +425,24 @@
       "ticker": "WTRG",
       "weight": 0.74,
       "shares": 66.0,
-      "amount": 4096819.0,
+      "amount": 4082173.0,
       "price": null,
       "is_cash": false,
       "key": "WTRG US EQUITY",
-      "price_usd": 46.23
+      "price_usd": 46.64
     },
     {
       "isin": "",
       "name": "Walmart Inc",
       "code": "WMT US EQUITY",
       "ticker": "WMT",
-      "weight": 0.74,
+      "weight": 0.73,
       "shares": 23.0,
-      "amount": 4074584.0,
+      "amount": 4060018.0,
       "price": null,
       "is_cash": false,
       "key": "WMT US EQUITY",
-      "price_usd": 131.94
+      "price_usd": 133.13
     },
     {
       "isin": "",
@@ -451,11 +451,11 @@
       "ticker": "MS",
       "weight": 0.73,
       "shares": 18.0,
-      "amount": 4049448.0,
+      "amount": 4034972.0,
       "price": null,
       "is_cash": false,
       "key": "MS US EQUITY",
-      "price_usd": 167.55
+      "price_usd": 170.88
     },
     {
       "isin": "",
@@ -464,11 +464,11 @@
       "ticker": "NEE",
       "weight": 0.72,
       "shares": 35.0,
-      "amount": 4013800.0,
+      "amount": 3999451.0,
       "price": null,
       "is_cash": false,
       "key": "NEE US EQUITY",
-      "price_usd": 85.41
+      "price_usd": 84.95
     },
     {
       "isin": "",
@@ -477,11 +477,11 @@
       "ticker": "ABBV",
       "weight": 0.71,
       "shares": 10.0,
-      "amount": 3953982.0,
+      "amount": 3939847.0,
       "price": null,
       "is_cash": false,
       "key": "ABBV US EQUITY",
-      "price_usd": 294.48
+      "price_usd": 291.88
     },
     {
       "isin": "",
@@ -490,11 +490,11 @@
       "ticker": "RTX",
       "weight": 0.71,
       "shares": 15.0,
-      "amount": 3951364.0,
+      "amount": 3937239.0,
       "price": null,
       "is_cash": false,
       "key": "RTX US EQUITY",
-      "price_usd": 196.19
+      "price_usd": 198.48
     },
     {
       "isin": "",
@@ -503,24 +503,37 @@
       "ticker": "H",
       "weight": 0.68,
       "shares": 15.0,
-      "amount": 3754793.0,
+      "amount": 3741370.0,
       "price": null,
       "is_cash": false,
       "key": "H US EQUITY",
-      "price_usd": 186.43
+      "price_usd": 187.87
+    },
+    {
+      "isin": "",
+      "name": "Crowdstrike Holdings Inc",
+      "code": "CRWD US EQUITY",
+      "ticker": "CRWD",
+      "weight": 0.66,
+      "shares": 13.0,
+      "amount": 3640292.0,
+      "price": null,
+      "is_cash": false,
+      "key": "CRWD US EQUITY",
+      "price_usd": 217.2
     },
     {
       "isin": "",
       "name": "American Airlines Group Inc",
       "code": "AAL US EQUITY",
       "ticker": "AAL",
-      "weight": 0.64,
-      "shares": 211.0,
-      "amount": 3561202.0,
+      "weight": 0.65,
+      "shares": 212.0,
+      "amount": 3565289.0,
       "price": null,
       "is_cash": false,
       "key": "AAL US EQUITY",
-      "price_usd": 12.57
+      "price_usd": 12.81
     },
     {
       "isin": "",
@@ -529,24 +542,11 @@
       "ticker": "BE",
       "weight": 0.63,
       "shares": 17.0,
-      "amount": 3489851.0,
+      "amount": 3477376.0,
       "price": null,
       "is_cash": false,
       "key": "BE US EQUITY",
-      "price_usd": 152.89
-    },
-    {
-      "isin": "",
-      "name": "Crowdstrike Holdings Inc",
-      "code": "CRWD US EQUITY",
-      "ticker": "CRWD",
-      "weight": 0.61,
-      "shares": 12.0,
-      "amount": 3372325.0,
-      "price": null,
-      "is_cash": false,
-      "key": "CRWD US EQUITY",
-      "price_usd": 209.3
+      "price_usd": 163.02
     },
     {
       "isin": "",
@@ -555,11 +555,11 @@
       "ticker": "ABT",
       "weight": 0.6,
       "shares": 23.0,
-      "amount": 3335266.0,
+      "amount": 3323343.0,
       "price": null,
       "is_cash": false,
       "key": "ABT US EQUITY",
-      "price_usd": 108.0
+      "price_usd": 108.07
     },
     {
       "isin": "",
@@ -568,11 +568,11 @@
       "ticker": "PG",
       "weight": 0.55,
       "shares": 13.0,
-      "amount": 3023746.0,
+      "amount": 3012937.0,
       "price": null,
       "is_cash": false,
       "key": "PG US EQUITY",
-      "price_usd": 173.23
+      "price_usd": 172.86
     },
     {
       "isin": "",
@@ -581,11 +581,11 @@
       "ticker": "ETN",
       "weight": 0.54,
       "shares": 7.0,
-      "amount": 2987064.0,
+      "amount": 2976385.0,
       "price": null,
       "is_cash": false,
       "key": "ETN US EQUITY",
-      "price_usd": 317.81
+      "price_usd": 325.92
     },
     {
       "isin": "",
@@ -594,11 +594,11 @@
       "ticker": "CME",
       "weight": 0.53,
       "shares": 7.0,
-      "amount": 2930013.0,
+      "amount": 2919538.0,
       "price": null,
       "is_cash": false,
       "key": "CME US EQUITY",
-      "price_usd": 311.74
+      "price_usd": 313.1
     },
     {
       "isin": "",
@@ -607,11 +607,11 @@
       "ticker": "GEV",
       "weight": 0.52,
       "shares": 3.0,
-      "amount": 2880091.0,
+      "amount": 2869795.0,
       "price": null,
       "is_cash": false,
       "key": "GEV US EQUITY",
-      "price_usd": 715.0
+      "price_usd": 735.31
     },
     {
       "isin": "",
@@ -620,11 +620,11 @@
       "ticker": "DIS",
       "weight": 0.52,
       "shares": 17.0,
-      "amount": 2866933.0,
+      "amount": 2856684.0,
       "price": null,
       "is_cash": false,
       "key": "DIS US EQUITY",
-      "price_usd": 125.6
+      "price_usd": 127.24
     },
     {
       "isin": "",
@@ -633,11 +633,11 @@
       "ticker": "ANET",
       "weight": 0.52,
       "shares": 13.0,
-      "amount": 2862461.0,
+      "amount": 2852228.0,
       "price": null,
       "is_cash": false,
       "key": "ANET US EQUITY",
-      "price_usd": 163.99
+      "price_usd": 174.73
     },
     {
       "isin": "",
@@ -646,11 +646,11 @@
       "ticker": "TMO",
       "weight": 0.5,
       "shares": 3.0,
-      "amount": 2761343.0,
+      "amount": 2751471.0,
       "price": null,
       "is_cash": false,
       "key": "TMO US EQUITY",
-      "price_usd": 685.52
+      "price_usd": 683.04
     },
     {
       "isin": "",
@@ -659,11 +659,11 @@
       "ticker": "WFC",
       "weight": 0.47,
       "shares": 24.0,
-      "amount": 2608275.0,
+      "amount": 2598951.0,
       "price": null,
       "is_cash": false,
       "key": "WFC US EQUITY",
-      "price_usd": 80.94
+      "price_usd": 82.28
     },
     {
       "isin": "",
@@ -672,24 +672,50 @@
       "ticker": "ACN",
       "weight": 0.47,
       "shares": 8.0,
-      "amount": 2583247.0,
+      "amount": 2574012.0,
       "price": null,
       "is_cash": false,
       "key": "ACN US EQUITY",
-      "price_usd": 240.49
+      "price_usd": 241.84
     },
     {
       "isin": "",
       "name": "Robinhood Markets Inc",
       "code": "HOOD US EQUITY",
       "ticker": "HOOD",
-      "weight": 0.41,
-      "shares": 26.0,
-      "amount": 2296392.0,
+      "weight": 0.43,
+      "shares": 27.0,
+      "amount": 2376190.0,
       "price": null,
       "is_cash": false,
       "key": "HOOD US EQUITY",
-      "price_usd": 65.78
+      "price_usd": 67.92
+    },
+    {
+      "isin": "",
+      "name": "International Business Machines Corp",
+      "code": "IBM US EQUITY",
+      "ticker": "IBM",
+      "weight": 0.41,
+      "shares": 7.0,
+      "amount": 2280169.0,
+      "price": null,
+      "is_cash": false,
+      "key": "IBM US EQUITY",
+      "price_usd": 248.08
+    },
+    {
+      "isin": "",
+      "name": "Verizon Communications Inc",
+      "code": "VZ US EQUITY",
+      "ticker": "VZ",
+      "weight": 0.4,
+      "shares": 35.0,
+      "amount": 2213956.0,
+      "price": null,
+      "is_cash": false,
+      "key": "VZ US EQUITY",
+      "price_usd": 47.54
     },
     {
       "isin": "",
@@ -698,24 +724,11 @@
       "ticker": "CAT",
       "weight": 0.4,
       "shares": 3.0,
-      "amount": 2190037.0,
+      "amount": 2182208.0,
       "price": null,
       "is_cash": false,
       "key": "CAT US EQUITY",
-      "price_usd": 543.69
-    },
-    {
-      "isin": "",
-      "name": "Verizon Communications Inc",
-      "code": "VZ US EQUITY",
-      "ticker": "VZ",
-      "weight": 0.39,
-      "shares": 34.0,
-      "amount": 2158417.0,
-      "price": null,
-      "is_cash": false,
-      "key": "VZ US EQUITY",
-      "price_usd": 47.28
+      "price_usd": 561.74
     },
     {
       "isin": "",
@@ -724,11 +737,11 @@
       "ticker": "HCA",
       "weight": 0.36,
       "shares": 3.0,
-      "amount": 1977837.0,
+      "amount": 1970766.0,
       "price": null,
       "is_cash": false,
       "key": "HCA US EQUITY",
-      "price_usd": 491.01
+      "price_usd": 500.97
     },
     {
       "isin": "",
@@ -737,11 +750,11 @@
       "ticker": "AMGN",
       "weight": 0.34,
       "shares": 3.0,
-      "amount": 1890145.0,
+      "amount": 1883388.0,
       "price": null,
       "is_cash": false,
       "key": "AMGN US EQUITY",
-      "price_usd": 469.24
+      "price_usd": 474.08
     },
     {
       "isin": "",
@@ -750,11 +763,11 @@
       "ticker": "TTWO",
       "weight": 0.33,
       "shares": 6.0,
-      "amount": 1831496.0,
+      "amount": 1824949.0,
       "price": null,
       "is_cash": false,
       "key": "TTWO US EQUITY",
-      "price_usd": 227.34
+      "price_usd": 230.22
     },
     {
       "isin": "",
@@ -763,11 +776,11 @@
       "ticker": "CSCO",
       "weight": 0.32,
       "shares": 14.0,
-      "amount": 1770752.0,
+      "amount": 1764422.0,
       "price": null,
       "is_cash": false,
       "key": "CSCO US EQUITY",
-      "price_usd": 94.2
+      "price_usd": 97.04
     },
     {
       "isin": "",
@@ -776,11 +789,11 @@
       "ticker": "ANT",
       "weight": 0.3,
       "shares": 15.0,
-      "amount": 1667431.0,
+      "amount": 1661471.0,
       "price": null,
       "is_cash": false,
       "key": "ANT US EQUITY",
-      "price_usd": 82.79
+      "price_usd": 91.88
     },
     {
       "isin": "",
@@ -789,11 +802,11 @@
       "ticker": "AMAT",
       "weight": 0.3,
       "shares": 4.0,
-      "amount": 1671285.0,
+      "amount": 1665310.0,
       "price": null,
       "is_cash": false,
       "key": "AMAT US EQUITY",
-      "price_usd": 311.18
+      "price_usd": 322.04
     },
     {
       "isin": "",
@@ -802,11 +815,11 @@
       "ticker": "MU",
       "weight": 0.29,
       "shares": 2.0,
-      "amount": 1614596.0,
+      "amount": 1608824.0,
       "price": null,
       "is_cash": false,
       "key": "MU US EQUITY",
-      "price_usd": 601.25
+      "price_usd": 646.95
     },
     {
       "isin": "",
@@ -815,19 +828,117 @@
       "ticker": "LMT",
       "weight": 0.29,
       "shares": 2.0,
-      "amount": 1609199.0,
+      "amount": 1603446.0,
       "price": null,
       "is_cash": false,
       "key": "LMT US EQUITY",
-      "price_usd": 599.24
+      "price_usd": 605.88
     }
   ],
-  "prev_date": "2026-11-26",
+  "prev_date": "2026-11-27",
   "changes": {
-    "added": [],
+    "added": [
+      {
+        "name": "International Business Machines Corp",
+        "ticker": "IBM",
+        "weight": 0.41,
+        "shares": 7.0
+      }
+    ],
     "removed": [],
-    "bought": [],
+    "bought": [
+      {
+        "name": "Apple Inc",
+        "ticker": "AAPL",
+        "shares": 80.0,
+        "prev_shares": 76.0,
+        "share_delta": 4.0,
+        "weight": 6.89,
+        "prev_weight": 6.54,
+        "weight_delta": 0.35
+      },
+      {
+        "name": "Microsoft Corp",
+        "ticker": "MSFT",
+        "shares": 53.0,
+        "prev_shares": 52.0,
+        "share_delta": 1.0,
+        "weight": 6.29,
+        "prev_weight": 6.17,
+        "weight_delta": 0.12
+      },
+      {
+        "name": "Tesla Inc",
+        "ticker": "TSLA",
+        "shares": 27.0,
+        "prev_shares": 22.0,
+        "share_delta": 5.0,
+        "weight": 2.48,
+        "prev_weight": 2.03,
+        "weight_delta": 0.45
+      },
+      {
+        "name": "Chevron Corp",
+        "ticker": "CVX",
+        "shares": 44.0,
+        "prev_shares": 43.0,
+        "share_delta": 1.0,
+        "weight": 2.25,
+        "prev_weight": 2.2,
+        "weight_delta": 0.05
+      },
+      {
+        "name": "Advanced Micro Devices Inc",
+        "ticker": "AMD",
+        "shares": 19.0,
+        "prev_shares": 18.0,
+        "share_delta": 1.0,
+        "weight": 1.87,
+        "prev_weight": 1.77,
+        "weight_delta": 0.1
+      },
+      {
+        "name": "Crowdstrike Holdings Inc",
+        "ticker": "CRWD",
+        "shares": 13.0,
+        "prev_shares": 12.0,
+        "share_delta": 1.0,
+        "weight": 0.66,
+        "prev_weight": 0.61,
+        "weight_delta": 0.05
+      },
+      {
+        "name": "American Airlines Group Inc",
+        "ticker": "AAL",
+        "shares": 212.0,
+        "prev_shares": 211.0,
+        "share_delta": 1.0,
+        "weight": 0.65,
+        "prev_weight": 0.64,
+        "weight_delta": 0.01
+      },
+      {
+        "name": "Robinhood Markets Inc",
+        "ticker": "HOOD",
+        "shares": 27.0,
+        "prev_shares": 26.0,
+        "share_delta": 1.0,
+        "weight": 0.43,
+        "prev_weight": 0.41,
+        "weight_delta": 0.02
+      },
+      {
+        "name": "Verizon Communications Inc",
+        "ticker": "VZ",
+        "shares": 35.0,
+        "prev_shares": 34.0,
+        "share_delta": 1.0,
+        "weight": 0.4,
+        "prev_weight": 0.39,
+        "weight_delta": 0.01
+      }
+    ],
     "sold": []
   },
-  "updated_at": "2026-11-27 12:21"
+  "updated_at": "2026-11-30 11:18"
 }

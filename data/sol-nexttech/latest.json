@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-27",
+  "date": "2026-11-30",
   "ticker": "0118S0",
   "fund_id": "211099",
   "name": "SOL 미국넥스트테크TOP10액티브",
@@ -12,7 +12,7 @@
       "ticker": "EXLS",
       "weight": 8.74,
       "shares": 500.03,
-      "amount": 30279701.0,
+      "amount": 30171455.0,
       "price": null,
       "is_cash": false,
       "key": "EXLS",
@@ -25,10 +25,11 @@
       "ticker": "NET",
       "weight": 7.33,
       "shares": 66.74,
-      "amount": 25387022.0,
+      "amount": 25296266.0,
       "price": null,
       "is_cash": false,
-      "key": "NET"
+      "key": "NET",
+      "price_usd": 296.79
     },
     {
       "isin": "US92552V1008",
@@ -37,7 +38,7 @@
       "ticker": "VSAT",
       "weight": 7.16,
       "shares": 303.0,
-      "amount": 24821192.0,
+      "amount": 24732459.0,
       "price": null,
       "is_cash": false,
       "key": "VSAT",
@@ -50,7 +51,7 @@
       "ticker": "CRWD",
       "weight": 7.02,
       "shares": 86.57,
-      "amount": 24328516.0,
+      "amount": 24241545.0,
       "price": null,
       "is_cash": false,
       "key": "CRWD",
@@ -63,7 +64,7 @@
       "ticker": "MU",
       "weight": 6.97,
       "shares": 29.92,
-      "amount": 24154367.0,
+      "amount": 24068018.0,
       "price": null,
       "is_cash": false,
       "key": "MU",
@@ -76,7 +77,7 @@
       "ticker": "AMD",
       "weight": 6.43,
       "shares": 40.9,
-      "amount": 22297718.0,
+      "amount": 22218006.0,
       "price": null,
       "is_cash": false,
       "key": "AMD",
@@ -89,11 +90,11 @@
       "ticker": "BE",
       "weight": 6.22,
       "shares": 104.99,
-      "amount": 21552914.0,
+      "amount": 21475865.0,
       "price": null,
       "is_cash": false,
       "key": "BE",
-      "price_usd": 161.4
+      "price_usd": 163.02
     },
     {
       "isin": "US7731211089",
@@ -102,7 +103,7 @@
       "ticker": "RKLB",
       "weight": 5.95,
       "shares": 326.72,
-      "amount": 20627060.0,
+      "amount": 20553320.0,
       "price": null,
       "is_cash": false,
       "key": "RKLB",
@@ -115,11 +116,11 @@
       "ticker": "IONQ",
       "weight": 5.57,
       "shares": 610.64,
-      "amount": 19300594.0,
+      "amount": 19231597.0,
       "price": null,
       "is_cash": false,
       "key": "IONQ",
-      "price_usd": 24.82
+      "price_usd": 24.97
     },
     {
       "isin": "US60937P1066",
@@ -128,7 +129,7 @@
       "ticker": "MDB",
       "weight": 5.5,
       "shares": 45.24,
-      "amount": 19044987.0,
+      "amount": 18976903.0,
       "price": null,
       "is_cash": false,
       "key": "MDB",
@@ -141,7 +142,7 @@
       "ticker": "LITE",
       "weight": 5.41,
       "shares": 29.32,
-      "amount": 18761984.0,
+      "amount": 18694912.0,
       "price": null,
       "is_cash": false,
       "key": "LITE",
@@ -154,11 +155,11 @@
       "ticker": "KRMN",
       "weight": 5.39,
       "shares": 474.9,
-      "amount": 18663963.0,
+      "amount": 18597242.0,
       "price": null,
       "is_cash": false,
       "key": "KRMN",
-      "price_usd": 30.8
+      "price_usd": 30.91
     },
     {
       "isin": "US0517741072",
@@ -167,7 +168,7 @@
       "ticker": "AUR",
       "weight": 5.15,
       "shares": 3552.89,
-      "amount": 17841540.0,
+      "amount": 17777759.0,
       "price": null,
       "is_cash": false,
       "key": "AUR",
@@ -180,7 +181,7 @@
       "ticker": "ASTS",
       "weight": 4.41,
       "shares": 437.61,
-      "amount": 15288804.0,
+      "amount": 15234148.0,
       "price": null,
       "is_cash": false,
       "key": "ASTS",
@@ -193,7 +194,7 @@
       "ticker": "QBTS",
       "weight": 4.39,
       "shares": 1619.55,
-      "amount": 15221988.0,
+      "amount": 15167571.0,
       "price": null,
       "is_cash": false,
       "key": "QBTS",
@@ -206,11 +207,11 @@
       "ticker": "SNDK",
       "weight": 3.41,
       "shares": 119.44,
-      "amount": 11804989.0,
+      "amount": 11762787.0,
       "price": null,
       "is_cash": false,
       "key": "SNDK",
-      "price_usd": 85.36
+      "price_usd": 94.39
     },
     {
       "isin": "",
@@ -218,8 +219,8 @@
       "code": "",
       "ticker": "",
       "weight": 3.01,
-      "shares": 10435647.0,
-      "amount": 10435647.0,
+      "shares": 10383707.0,
+      "amount": 10383707.0,
       "price": null,
       "is_cash": true,
       "key": "현금성자산"
@@ -231,7 +232,7 @@
       "ticker": "ADI",
       "weight": 1.94,
       "shares": 15.01,
-      "amount": 6713373.0,
+      "amount": 6689374.0,
       "price": null,
       "is_cash": false,
       "key": "ADI",
@@ -243,19 +244,19 @@
       "code": "",
       "ticker": "",
       "weight": null,
-      "shares": 346526359.0,
-      "amount": 346526359.0,
+      "shares": 345272934.0,
+      "amount": 345272934.0,
       "price": null,
       "is_cash": true,
       "key": "100%현금설정액"
     }
   ],
-  "prev_date": "2026-11-26",
+  "prev_date": "2026-11-27",
   "changes": {
     "added": [],
     "removed": [],
     "bought": [],
     "sold": []
   },
-  "updated_at": "2026-11-28 03:35"
+  "updated_at": "2026-11-30 11:17"
 }
