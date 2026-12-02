@@ -1,239 +1,238 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-02",
   "ticker": "0118S0",
   "fund_id": "211099",
   "name": "SOL 미국넥스트테크TOP10액티브",
   "count": 18,
   "holdings": [
     {
-      "isin": "US3020811044",
-      "name": "ExlService Holdings Inc",
-      "code": "EXLS",
-      "ticker": "EXLS",
-      "weight": 7.43,
-      "shares": 442.17,
-      "amount": 26805604.0,
+      "isin": "US92552V1008",
+      "name": "Viasat Inc",
+      "code": "VSAT",
+      "ticker": "VSAT",
+      "weight": 7.72,
+      "shares": 303.0,
+      "amount": 29661488.0,
       "price": null,
       "is_cash": false,
-      "key": "EXLS",
-      "price_usd": 44.63
+      "key": "VSAT",
+      "price_usd": 76.67
     },
     {
       "isin": "US18915M1071",
       "name": "Cloudflare Inc",
       "code": "NET",
       "ticker": "NET",
-      "weight": 7.27,
+      "weight": 7.64,
       "shares": 66.74,
-      "amount": 26241326.0,
+      "amount": 29361173.0,
       "price": null,
       "is_cash": false,
       "key": "NET",
-      "price_usd": 331.75
-    },
-    {
-      "isin": "US92552V1008",
-      "name": "Viasat Inc",
-      "code": "VSAT",
-      "ticker": "VSAT",
-      "weight": 7.18,
-      "shares": 303.0,
-      "amount": 25931370.0,
-      "price": null,
-      "is_cash": false,
-      "key": "VSAT",
-      "price_usd": 73.82
+      "price_usd": 332.5
     },
     {
       "isin": "US5951121038",
       "name": "Micron Technology Inc",
       "code": "MU",
       "ticker": "MU",
-      "weight": 7.1,
+      "weight": 7.13,
       "shares": 29.92,
-      "amount": 25643814.0,
+      "amount": 27395320.0,
       "price": null,
       "is_cash": false,
       "key": "MU",
-      "price_usd": 690.46
-    },
-    {
-      "isin": "US0079031078",
-      "name": "Advanced Micro Devices Inc",
-      "code": "AMD",
-      "ticker": "AMD",
-      "weight": 6.37,
-      "shares": 40.9,
-      "amount": 23003411.0,
-      "price": null,
-      "is_cash": false,
-      "key": "AMD",
-      "price_usd": 427.78
+      "price_usd": 731.58
     },
     {
       "isin": "US0937121079",
       "name": "Bloom Energy Corp",
       "code": "BE",
       "ticker": "BE",
-      "weight": 6.28,
+      "weight": 6.97,
       "shares": 104.99,
-      "amount": 22674574.0,
+      "amount": 26790105.0,
       "price": null,
       "is_cash": false,
       "key": "BE",
-      "price_usd": 192.42
+      "price_usd": 227.22
+    },
+    {
+      "isin": "US3020811044",
+      "name": "ExlService Holdings Inc",
+      "code": "EXLS",
+      "ticker": "EXLS",
+      "weight": 6.81,
+      "shares": 442.17,
+      "amount": 26169319.0,
+      "price": null,
+      "is_cash": false,
+      "key": "EXLS",
+      "price_usd": 44.2
     },
     {
       "isin": "US7731211089",
       "name": "Rocket Lab USA Inc",
       "code": "RKLB",
       "ticker": "RKLB",
-      "weight": 6.1,
+      "weight": 6.12,
       "shares": 326.72,
-      "amount": 22022830.0,
+      "amount": 23513204.0,
       "price": null,
       "is_cash": false,
       "key": "RKLB",
-      "price_usd": 54.27
+      "price_usd": 58.19
+    },
+    {
+      "isin": "US0079031078",
+      "name": "Advanced Micro Devices Inc",
+      "code": "AMD",
+      "ticker": "AMD",
+      "weight": 6.04,
+      "shares": 40.9,
+      "amount": 23201713.0,
+      "price": null,
+      "is_cash": false,
+      "key": "AMD",
+      "price_usd": 463.7
     },
     {
       "isin": "US46222L1089",
       "name": "IonQ Inc",
       "code": "IONQ",
       "ticker": "IONQ",
-      "weight": 6.08,
+      "weight": 6.01,
       "shares": 663.63,
-      "amount": 21953050.0,
+      "amount": 23109843.0,
       "price": null,
       "is_cash": false,
       "key": "IONQ",
-      "price_usd": 26.26
+      "price_usd": 27.89
     },
     {
       "isin": "US55024U1097",
       "name": "Lumentum Holdings Inc",
       "code": "LITE",
       "ticker": "LITE",
-      "weight": 5.54,
+      "weight": 5.57,
       "shares": 29.32,
-      "amount": 19989843.0,
+      "amount": 21413460.0,
       "price": null,
       "is_cash": false,
       "key": "LITE",
-      "price_usd": 550.74
+      "price_usd": 580.35
     },
     {
       "isin": "US4859241048",
       "name": "Karman Holdings Inc",
       "code": "KRMN",
       "ticker": "KRMN",
-      "weight": 5.39,
+      "weight": 5.32,
       "shares": 474.9,
-      "amount": 19446949.0,
+      "amount": 20429573.0,
       "price": null,
       "is_cash": false,
       "key": "KRMN",
-      "price_usd": 32.44
+      "price_usd": 31.86
     },
     {
       "isin": "US0517741072",
       "name": "Aurora Innovation Inc",
       "code": "AUR",
       "ticker": "AUR",
-      "weight": 5.24,
+      "weight": 5.1,
       "shares": 3552.89,
-      "amount": 18921612.0,
+      "amount": 19599787.0,
       "price": null,
       "is_cash": false,
       "key": "AUR",
-      "price_usd": 4.16
+      "price_usd": 4.18
     },
     {
       "isin": "US26740W1099",
       "name": "D-Wave Quantum Inc",
       "code": "QBTS",
       "ticker": "QBTS",
-      "weight": 4.99,
+      "weight": 5.03,
       "shares": 1794.13,
-      "amount": 18016624.0,
+      "amount": 19319069.0,
       "price": null,
       "is_cash": false,
-      "key": "QBTS",
-      "price_usd": 8.12
+      "key": "QBTS"
     },
     {
       "isin": "US00217D1000",
       "name": "AST SpaceMobile Inc",
       "code": "ASTS",
       "ticker": "ASTS",
-      "weight": 4.31,
+      "weight": 4.32,
       "shares": 437.61,
-      "amount": 15566172.0,
+      "amount": 16591195.0,
       "price": null,
       "is_cash": false,
       "key": "ASTS",
-      "price_usd": 28.59
+      "price_usd": 29.55
     },
     {
       "isin": "US22788C1053",
       "name": "Crowdstrike Holdings Inc",
       "code": "CRWD",
       "ticker": "CRWD",
-      "weight": 3.99,
+      "weight": 4.06,
       "shares": 50.0,
-      "amount": 14387328.0,
+      "amount": 15597588.0,
       "price": null,
       "is_cash": false,
       "key": "CRWD",
-      "price_usd": 235.24
-    },
-    {
-      "isin": "US80004C2008",
-      "name": "Sandisk Corp/DE",
-      "code": "SNDK",
-      "ticker": "SNDK",
-      "weight": 3.74,
-      "shares": 119.44,
-      "amount": 13506863.0,
-      "price": null,
-      "is_cash": false,
-      "key": "SNDK",
-      "price_usd": 94.39
-    },
-    {
-      "isin": "US69608A1088",
-      "name": "Palantir Technologies Inc",
-      "code": "PLTR",
-      "ticker": "PLTR",
-      "weight": 3.62,
-      "shares": 57.37,
-      "amount": 13085570.0,
-      "price": null,
-      "is_cash": false,
-      "key": "PLTR",
-      "price_usd": 168.39
+      "price_usd": 232.97
     },
     {
       "isin": "US6974351057",
       "name": "Palo Alto Networks Inc",
       "code": "PANW",
       "ticker": "PANW",
-      "weight": 3.62,
+      "weight": 3.75,
       "shares": 26.92,
-      "amount": 13079987.0,
+      "amount": 14420811.0,
       "price": null,
       "is_cash": false,
       "key": "PANW",
-      "price_usd": 403.96
+      "price_usd": 397.57
+    },
+    {
+      "isin": "US80004C2008",
+      "name": "Sandisk Corp/DE",
+      "code": "SNDK",
+      "ticker": "SNDK",
+      "weight": 3.7,
+      "shares": 119.44,
+      "amount": 14228118.0,
+      "price": null,
+      "is_cash": false,
+      "key": "SNDK",
+      "price_usd": 93.87
+    },
+    {
+      "isin": "US69608A1088",
+      "name": "Palantir Technologies Inc",
+      "code": "PLTR",
+      "ticker": "PLTR",
+      "weight": 3.33,
+      "shares": 57.37,
+      "amount": 12810834.0,
+      "price": null,
+      "is_cash": false,
+      "key": "PLTR",
+      "price_usd": 180.55
     },
     {
       "isin": "",
       "name": "현금성자산",
       "code": "",
       "ticker": "",
-      "weight": 3.34,
-      "shares": 12040064.0,
-      "amount": 12040064.0,
+      "weight": 3.09,
+      "shares": 11873024.0,
+      "amount": 11873024.0,
       "price": null,
       "is_cash": true,
       "key": "현금성자산"
@@ -243,13 +242,13 @@
       "name": "MongoDB Inc",
       "code": "MDB",
       "ticker": "MDB",
-      "weight": 2.4,
+      "weight": 2.31,
       "shares": 20.43,
-      "amount": 8664260.0,
+      "amount": 8883268.0,
       "price": null,
       "is_cash": false,
       "key": "MDB",
-      "price_usd": 327.89
+      "price_usd": 336.0
     },
     {
       "isin": "",
@@ -257,91 +256,19 @@
       "code": "",
       "ticker": "",
       "weight": null,
-      "shares": 360981251.0,
-      "amount": 360981251.0,
+      "shares": 384368892.0,
+      "amount": 384368892.0,
       "price": null,
       "is_cash": true,
       "key": "100%현금설정액"
     }
   ],
-  "prev_date": "2026-11-30",
+  "prev_date": "2026-12-01",
   "changes": {
-    "added": [
-      {
-        "name": "Palantir Technologies Inc",
-        "ticker": "PLTR",
-        "weight": 3.62,
-        "shares": 57.37
-      },
-      {
-        "name": "Palo Alto Networks Inc",
-        "ticker": "PANW",
-        "weight": 3.62,
-        "shares": 26.92
-      }
-    ],
-    "removed": [
-      {
-        "name": "Analog Devices Inc",
-        "ticker": "ADI",
-        "weight": 1.94,
-        "shares": 15.01
-      }
-    ],
-    "bought": [
-      {
-        "name": "IonQ Inc",
-        "ticker": "IONQ",
-        "shares": 663.63,
-        "prev_shares": 610.64,
-        "share_delta": 52.99,
-        "weight": 6.08,
-        "prev_weight": 5.57,
-        "weight_delta": 0.51
-      },
-      {
-        "name": "D-Wave Quantum Inc",
-        "ticker": "QBTS",
-        "shares": 1794.13,
-        "prev_shares": 1619.55,
-        "share_delta": 174.58,
-        "weight": 4.99,
-        "prev_weight": 4.39,
-        "weight_delta": 0.6
-      }
-    ],
-    "sold": [
-      {
-        "name": "ExlService Holdings Inc",
-        "ticker": "EXLS",
-        "shares": 442.17,
-        "prev_shares": 500.03,
-        "share_delta": -57.86,
-        "weight": 7.43,
-        "prev_weight": 8.74,
-        "weight_delta": -1.31
-      },
-      {
-        "name": "Crowdstrike Holdings Inc",
-        "ticker": "CRWD",
-        "shares": 50.0,
-        "prev_shares": 86.57,
-        "share_delta": -36.57,
-        "weight": 3.99,
-        "prev_weight": 7.02,
-        "weight_delta": -3.03
-      },
-      {
-        "name": "MongoDB Inc",
-        "ticker": "MDB",
-        "shares": 20.43,
-        "prev_shares": 45.24,
-        "share_delta": -24.81,
-        "weight": 2.4,
-        "prev_weight": 5.5,
-        "weight_delta": -3.1
-      }
-    ]
+    "added": [],
+    "removed": [],
+    "bought": [],
+    "sold": []
   },
-  "updated_at": "2026-12-01 18:38"
+  "updated_at": "2026-12-02 15:21"
 }
