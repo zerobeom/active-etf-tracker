@@ -22,23 +22,27 @@ Active ETF 일별 전체 구성종목 수집기 (다중 운용사·다중 ETF �
         https://timeetf.co.kr/pdf_excel.php?idx={내부ID}&cate=&pdfDate=YYYY-MM-DD
       (provider: "time"). `pdfDate` 파라미터 실제로 작동 → 과거 기간 채우기 됨. 종목코드가
       이미 'SNDK US EQUITY'식으로 와서 티커 매핑 불필요.
-    - funetf.co.kr 공개 API — 운용사 상관없이 공용(TIGER(미래에셋)·RISE(KB)·KoAct(삼성, 미국나스닥
-      성장기업액티브만) 3곳)
+    - funetf.co.kr 공개 API — 운용사 상관없이 공용(TIGER(미래에셋)·RISE(KB) 2곳)
         https://www.funetf.co.kr/api/public/product/view/etfpdf
             ?itemId={내부ID}&etfPdfYmd=YYYYMMDD
       (provider: "funetf"). 처음엔 TIGER 전용으로 미래에셋 공식 ajax를 썼는데 GitHub Actions에서
       403으로 막혀서(로컬/브라우저 헤더를 갖춰도, 헤드리스 크롬으로도 막힘 — 순수 requests 요청
-      자체를 IP 대역 기준으로 차단하는 걸로 추정) 이 API로 전면 교체함. 헤더 없이 바로 되고
-      응답도 더 친절함(현재가·비중이 이미 숫자). `itemId`가 바로 펀드 ISIN이라 어느 운용사
-      펀드든 이 API 하나로 다 됨 — RISE 코리아전략산업액티브도 이렇게 추가함. ⚠️ `etfPdfYmd`로
-      과거 조회가 실제로 되는지는 응답에 날짜 필드가 없어 검증을 못 했음 — 요청한 날짜를 그대로
-      기준일로 신뢰함(samsung/time과 동일 방식). 백필 돌려서 날짜별 실제 값 변화로 확인 필요.
-      KoAct 미국나스닥성장기업액티브(`us-nasdaq`)는 원래 samsung provider였는데, 같은 funetf
-      API로 통일함(`usd_price: True`로 미국주 보유 펀드임을 표시 → `normalize_tiger`가 price를
-      항상 None으로 둬서 yfinance로 달러가를 따로 받고, key도 ticker 대신 isin을 써서 samsung
-      시절 과거 스냅샷과 이어지게 함). ⚠️ 미국주 보유 펀드를 이 API로 받는 건 이번이 처음이라,
-      응답의 `ticker` 필드가 실제 미국 티커(AVGO 등)로 오는지는 검증 못 함 — 아니면 yfinance
-      조회가 실패해서 현재가만 안 뜨고 나머지는 정상 작동할 것.
+      자체를 IP 대역 기준으로 차단하는 걸로 추정) 이 API로 전면 교체함. 처음엔 헤더 없이 바로 됐고
+      응답도 더 친절했음(현재가·비중이 이미 숫자). `itemId`가 바로 펀드 ISIN이라 어느 운용사
+      펀드든 이 API 하나로 다 됨 — RISE 코리아전략산업액티브도 이렇게 추가함.
+      ⚠️⚠️ **2026-12-07 기준 funetf.co.kr 쪽도 GitHub Actions에서 403으로 막히기 시작함**
+      (TIGER·RISE 둘 다 — 로그상 2026-11-24 이후로 전부 실패, 재시도 3번 다 403). 미래에셋 ajax
+      때와 똑같은 패턴이라 funetf도 Actions 실행 서버의 IP 대역을 자체적으로 차단 목록에 올린
+      것으로 추정. Referer/Accept 헤더를 추가해서 한 번 시도해보긴 했지만(`download_tiger`)
+      이 컨테이너에서도 funetf.co.kr 요청이 막혀 있어서 실제로 뚫리는지 검증 못 함 —
+      **TIGER·RISE는 다음 Actions 실행 로그로 직접 확인해야 함.** 안 뚫리면 세 번째 API 소스를
+      새로 찾아야 할 수 있음(한 번 이 패턴을 겪었으니 또 겪을 수 있다고 봐야 함). 이 문제가 있는
+      동안엔 **다른 provider(samsung/sol/time)로 옮길 수 있는 ETF를 굳이 funetf로 옮기지 말 것**
+      — 2026-12-07에 KoAct 미국나스닥성장기업액티브를 funetf로 옮겼다가 바로 이 403에 걸려서
+      samsung(원래 소스)으로 롤백함.
+      ⚠️ `etfPdfYmd`로 과거 조회가 실제로 되는지는(403이 풀리고 나면) 응답에 날짜 필드가 없어
+      검증을 못 했음 — 요청한 날짜를 그대로 기준일로 신뢰함(samsung/time과 동일 방식). 백필
+      돌려서 날짜별 실제 값 변화로 확인 필요.
 
 추적 대상은 아래 ETFS 목록에 추가만 하면 늘어납니다. samsung/sol/time 3개 provider는
 날짜 파라미터가 실제로 작동해 과거 기간 채우기(backfill)가 정상적으로 됩니다. funetf는 위
@@ -77,7 +81,7 @@ from pathlib import Path
 # ticker: 거래소 단축코드(표시용)
 # issuer: 화면 하단 "데이터 출처" 문구에 쓰이는 운용사명
 ETFS = [
-    {"slug": "us-nasdaq", "provider": "funetf", "fid": "KR70015B0004", "ticker": "0015B0",
+    {"slug": "us-nasdaq", "provider": "samsung", "fid": "2ETFQ1", "ticker": "0015B0",
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US",
      "usd_price": True,
@@ -566,7 +570,13 @@ def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3) -> list:
     """funetf.co.kr의 공개 API로 구성종목을 가져온다.
     원래는 미래에셋 공식 ajax(investments.miraeasset.com/.../prdct-item-list.ajax)를 썼는데
     GitHub Actions 실행 서버에서 계속 403(브라우저 헤더/세션을 갖춰도, 헤드리스 크롬으로도
-    막힘)이 나서 이 API로 전면 교체함. 헤더 없이 바로 됨."""
+    막힘)이 나서 이 API로 전면 교체함. 처음엔 헤더 없이 바로 됐음.
+    ⚠️ 2026-12-07에 funetf.co.kr 쪽도 Actions에서 403이 뜨기 시작해서(TIGER·RISE 둘 다, 2026-11-24
+    이후 전부 실패) Referer/Accept 헤더를 추가해봄 — User-Agent만으로 막는 단순 체크가 아니라
+    실제 브라우저 요청처럼 보이게 하면 통과할 수도 있어서 시도하는 것. 이 컨테이너에서도
+    funetf.co.kr이 막혀 있어서 직접 검증은 못 했고, 효과가 있는지는 다음 Actions 로그로 확인
+    해야 함. TLS/JA3 핑거프린팅 같은 수준의 차단이면 헤더만으로는 안 뚫릴 수 있음 — 그땐 다른
+    API 소스를 새로 찾아야 함."""
     import requests, time as _time
     last_err = None
     for attempt in range(retries):
@@ -575,7 +585,14 @@ def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3) -> list:
                 TIGER_API_URL,
                 params={"itemId": fund_cd, "etfPdfYmd": pdf_ymd},
                 timeout=30,
-                headers={"User-Agent": "Mozilla/5.0"},
+                headers={
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                                  "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+                    "Accept": "application/json, text/plain, */*",
+                    "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+                    "Referer": "https://www.funetf.co.kr/",
+                    "Origin": "https://www.funetf.co.kr",
+                },
             )
             r.raise_for_status()
             data = r.json()
@@ -596,8 +613,11 @@ def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False, is_us: bool =
     ⚠️ 응답 자체엔 날짜 필드가 없어서, 요청한 pdf_ymd를 기준일로 그대로 신뢰한다(samsung/time과
     같은 방식). etfPdfYmd가 실제로 과거 조회를 지원하는지는 백필 후 값 변화로 확인할 것.
 
-    is_us=True (해외주식 보유 펀드, usd_price 플래그가 있는 ETF): KoAct 미국나스닥성장기업액티브를
-    funetf로 옮기면서 추가한 분기.
+    is_us=True (해외주식 보유 펀드, usd_price 플래그가 있는 ETF 전용): KoAct 미국나스닥성장기업
+    액티브를 잠깐 funetf로 옮겼다가 funetf 자체가 403으로 막혀서 samsung으로 롤백한 사건 때
+    추가한 분기. 지금은 어떤 ETF도 funetf+usd_price 조합을 안 쓰지만(현재 funetf 쓰는 TIGER·
+    RISE는 둘 다 국내주식 보유 펀드라 is_us=False로 호출됨), 나중에 funetf 403 문제가 풀리고
+    해외주식 펀드를 다시 funetf로 옮기게 되면 그대로 재사용하면 됨.
     - curp가 어떤 통화/형식으로 올지 검증 못 해서, samsung/sol의 US 분기와 동일하게 price는 아예
       None으로 둬서 항상 fetch_usd_prices(yfinance)로 달러 현재가를 받아오게 함.
     - key를 ticker 대신 isin으로 둠 — 이 ETF는 원래 samsung provider로 수집돼 모든 과거 스냅샷이
