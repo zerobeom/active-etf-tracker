@@ -158,7 +158,8 @@
       "amount": 18703642.0,
       "price": null,
       "is_cash": false,
-      "key": "AUR"
+      "key": "AUR",
+      "price_usd": 4.0
     },
     {
       "isin": "US22788C1053",
