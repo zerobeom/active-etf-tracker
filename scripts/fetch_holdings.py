@@ -22,7 +22,8 @@ Active ETF 일별 전체 구성종목 수집기 (다중 운용사·다중 ETF �
         https://timeetf.co.kr/pdf_excel.php?idx={내부ID}&cate=&pdfDate=YYYY-MM-DD
       (provider: "time"). `pdfDate` 파라미터 실제로 작동 → 과거 기간 채우기 됨. 종목코드가
       이미 'SNDK US EQUITY'식으로 와서 티커 매핑 불필요.
-    - funetf.co.kr 공개 API — 운용사 상관없이 공용(지금은 TIGER(미래에셋)·RISE(KB) 2곳)
+    - funetf.co.kr 공개 API — 운용사 상관없이 공용(TIGER(미래에셋)·RISE(KB)·KoAct(삼성, 미국나스닥
+      성장기업액티브만) 3곳)
         https://www.funetf.co.kr/api/public/product/view/etfpdf
             ?itemId={내부ID}&etfPdfYmd=YYYYMMDD
       (provider: "funetf"). 처음엔 TIGER 전용으로 미래에셋 공식 ajax를 썼는데 GitHub Actions에서
@@ -32,6 +33,12 @@ Active ETF 일별 전체 구성종목 수집기 (다중 운용사·다중 ETF �
       펀드든 이 API 하나로 다 됨 — RISE 코리아전략산업액티브도 이렇게 추가함. ⚠️ `etfPdfYmd`로
       과거 조회가 실제로 되는지는 응답에 날짜 필드가 없어 검증을 못 했음 — 요청한 날짜를 그대로
       기준일로 신뢰함(samsung/time과 동일 방식). 백필 돌려서 날짜별 실제 값 변화로 확인 필요.
+      KoAct 미국나스닥성장기업액티브(`us-nasdaq`)는 원래 samsung provider였는데, 같은 funetf
+      API로 통일함(`usd_price: True`로 미국주 보유 펀드임을 표시 → `normalize_tiger`가 price를
+      항상 None으로 둬서 yfinance로 달러가를 따로 받고, key도 ticker 대신 isin을 써서 samsung
+      시절 과거 스냅샷과 이어지게 함). ⚠️ 미국주 보유 펀드를 이 API로 받는 건 이번이 처음이라,
+      응답의 `ticker` 필드가 실제 미국 티커(AVGO 등)로 오는지는 검증 못 함 — 아니면 yfinance
+      조회가 실패해서 현재가만 안 뜨고 나머지는 정상 작동할 것.
 
 추적 대상은 아래 ETFS 목록에 추가만 하면 늘어납니다. samsung/sol/time 3개 provider는
 날짜 파라미터가 실제로 작동해 과거 기간 채우기(backfill)가 정상적으로 됩니다. funetf는 위
@@ -70,7 +77,7 @@ from pathlib import Path
 # ticker: 거래소 단축코드(표시용)
 # issuer: 화면 하단 "데이터 출처" 문구에 쓰이는 운용사명
 ETFS = [
-    {"slug": "us-nasdaq", "provider": "samsung", "fid": "2ETFQ1", "ticker": "0015B0",
+    {"slug": "us-nasdaq", "provider": "funetf", "fid": "KR70015B0004", "ticker": "0015B0",
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US",
      "usd_price": True,
@@ -582,12 +589,21 @@ def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3) -> list:
     raise last_err
 
 
-def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False):
+def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False, is_us: bool = False):
     """funetf 응답(JSON 리스트) -> (기준일, holdings).
-    ticker 필드가 이미 KRX 6자리 코드라 그대로 씀. evP(비중)·curp(현재가)가 이미 숫자라 문자열
-    파싱 불필요 — price를 amount/shares로 역산할 필요 없이 curp를 바로 씀.
+    ticker 필드가 KR 종목이면 KRX 6자리 코드라 그대로 씀. evP(비중)·curp(현재가)가 이미 숫자라
+    문자열 파싱 불필요 — price를 amount/shares로 역산할 필요 없이 curp를 바로 씀.
     ⚠️ 응답 자체엔 날짜 필드가 없어서, 요청한 pdf_ymd를 기준일로 그대로 신뢰한다(samsung/time과
-    같은 방식). etfPdfYmd가 실제로 과거 조회를 지원하는지는 백필 후 값 변화로 확인할 것."""
+    같은 방식). etfPdfYmd가 실제로 과거 조회를 지원하는지는 백필 후 값 변화로 확인할 것.
+
+    is_us=True (해외주식 보유 펀드, usd_price 플래그가 있는 ETF): KoAct 미국나스닥성장기업액티브를
+    funetf로 옮기면서 추가한 분기.
+    - curp가 어떤 통화/형식으로 올지 검증 못 해서, samsung/sol의 US 분기와 동일하게 price는 아예
+      None으로 둬서 항상 fetch_usd_prices(yfinance)로 달러 현재가를 받아오게 함.
+    - key를 ticker 대신 isin으로 둠 — 이 ETF는 원래 samsung provider로 수집돼 모든 과거 스냅샷이
+      isin을 key로 쓰고 있었음. funetf 전환 후에도 ticker를 key로 쓰면 다음날 비교(diff)에서
+      기존 보유종목이 전부 "편입"으로 잘못 찍힘(key가 안 맞아서). isin이 비어있는 경우(드묾)에만
+      기존 방식(ticker or name)으로 폴백."""
     if not rows:
         return None, None
     if debug:
@@ -605,13 +621,14 @@ def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False):
         weight = to_num(row.get("evP"))
         shares = to_num(row.get("icuStkc"))
         amount = to_num(row.get("evAmt"))
-        price = to_num(row.get("curp"))
+        price = None if is_us else to_num(row.get("curp"))
+        key = isin if (is_us and isin) else (ticker or name)
 
         holdings.append({
             "isin": isin, "name": name, "code": ticker, "ticker": ticker,
             "weight": weight, "shares": shares, "amount": amount,
             "price": price, "is_cash": is_cash,
-            "key": ticker or name,
+            "key": key,
         })
 
     holdings = [h for h in holdings if h["key"]]
@@ -628,7 +645,7 @@ def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False):
     return base_date, holdings
 
 
-def fetch_latest_available_tiger(fid: str, start_yyyymmdd: str, debug: bool = False):
+def fetch_latest_available_tiger(fid: str, start_yyyymmdd: str, debug: bool = False, is_us: bool = False):
     """오늘자가 아직 안 올라왔을 수 있어서(공시 지연 등), 실패/빈 응답이면 하루씩 거슬러
     올라가며 최근 영업일 데이터를 찾는다(samsung/sol과 동일한 발상). 자동 갱신 경로 전용."""
     d = datetime.strptime(start_yyyymmdd, "%Y%m%d")
@@ -636,7 +653,7 @@ def fetch_latest_available_tiger(fid: str, start_yyyymmdd: str, debug: bool = Fa
         ds = d.strftime("%Y%m%d")
         try:
             rows = download_tiger(fid, ds)
-            date_iso, holdings = normalize_tiger(rows, ds, debug=debug)
+            date_iso, holdings = normalize_tiger(rows, ds, debug=debug, is_us=is_us)
             if holdings:
                 return date_iso, holdings
             print(f"    - {ds}: 유효 데이터 없음, 하루 전으로")
@@ -974,14 +991,15 @@ def process_etf(etf: dict, start: str, debug: bool = False, skip_perf: bool = Fa
         # funetf.co.kr 공개 API — TIGER(미래에셋)·RISE(KB) 등 여러 운용사 펀드가 이 한 소스를
         # 공유함. 함수 이름은 처음 추가했던 TIGER 때 이름(download_tiger 등) 그대로 둠.
         try:
+            is_us = bool(etf.get("usd_price"))
             if allow_lookback:
-                date_iso, holdings = fetch_latest_available_tiger(etf["fid"], start, debug=debug)
+                date_iso, holdings = fetch_latest_available_tiger(etf["fid"], start, debug=debug, is_us=is_us)
             else:
                 # 백필: etfPdfYmd로 특정 날짜를 요청. 응답에 날짜 필드가 없어서 요청한 날짜를
                 # 그대로 기준일로 씀(samsung/time과 동일 방식) — 실제 과거 조회 지원 여부는
                 # 백필 결과의 날짜별 값 변화로 확인할 것.
                 rows = download_tiger(etf["fid"], start)
-                date_iso, holdings = normalize_tiger(rows, start, debug=debug)
+                date_iso, holdings = normalize_tiger(rows, start, debug=debug, is_us=is_us)
         except Exception as e:
             print(f"  [skip] funetf API 요청/파싱 실패: {e}")
             return False
