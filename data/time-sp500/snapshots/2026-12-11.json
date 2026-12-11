@@ -28,7 +28,7 @@
       "price": null,
       "is_cash": false,
       "key": "SPY US EQUITY",
-      "price_usd": 724.75
+      "price_usd": 703.5
     },
     {
       "isin": "",
@@ -41,7 +41,7 @@
       "price": null,
       "is_cash": false,
       "key": "AAPL US EQUITY",
-      "price_usd": 352.27
+      "price_usd": 341.43
     },
     {
       "isin": "",
@@ -54,7 +54,7 @@
       "price": null,
       "is_cash": false,
       "key": "MSFT US EQUITY",
-      "price_usd": 457.89
+      "price_usd": 441.6
     },
     {
       "isin": "",
@@ -67,7 +67,7 @@
       "price": null,
       "is_cash": false,
       "key": "GOOGL US EQUITY",
-      "price_usd": 282.54
+      "price_usd": 271.98
     },
     {
       "isin": "",
@@ -80,7 +80,7 @@
       "price": null,
       "is_cash": false,
       "key": "NVDA US EQUITY",
-      "price_usd": 132.82
+      "price_usd": 125.57
     },
     {
       "isin": "",
@@ -105,7 +105,7 @@
       "price": null,
       "is_cash": false,
       "key": "AMZN US EQUITY",
-      "price_usd": 257.55
+      "price_usd": 249.89
     },
     {
       "isin": "",
@@ -118,7 +118,7 @@
       "price": null,
       "is_cash": false,
       "key": "META US EQUITY",
-      "price_usd": 651.17
+      "price_usd": 649.34
     },
     {
       "isin": "",
@@ -131,7 +131,7 @@
       "price": null,
       "is_cash": false,
       "key": "AVGO US EQUITY",
-      "price_usd": 316.37
+      "price_usd": 322.66
     },
     {
       "isin": "",
@@ -144,7 +144,7 @@
       "price": null,
       "is_cash": false,
       "key": "LLY US EQUITY",
-      "price_usd": 1407.69
+      "price_usd": 1369.98
     },
     {
       "isin": "",
@@ -157,7 +157,7 @@
       "price": null,
       "is_cash": false,
       "key": "CVX US EQUITY",
-      "price_usd": 212.37
+      "price_usd": 210.08
     },
     {
       "isin": "",
@@ -182,7 +182,7 @@
       "price": null,
       "is_cash": false,
       "key": "TSM US EQUITY",
-      "price_usd": 341.43
+      "price_usd": 324.26
     },
     {
       "isin": "",
@@ -195,7 +195,7 @@
       "price": null,
       "is_cash": false,
       "key": "JNJ US EQUITY",
-      "price_usd": 266.58
+      "price_usd": 257.19
     },
     {
       "isin": "",
@@ -208,7 +208,7 @@
       "price": null,
       "is_cash": false,
       "key": "AMD US EQUITY",
-      "price_usd": 437.85
+      "price_usd": 407.45
     },
     {
       "isin": "",
@@ -221,7 +221,7 @@
       "price": null,
       "is_cash": false,
       "key": "V US EQUITY",
-      "price_usd": 439.72
+      "price_usd": 430.51
     },
     {
       "isin": "",
@@ -234,7 +234,7 @@
       "price": null,
       "is_cash": false,
       "key": "PLTR US EQUITY",
-      "price_usd": 188.41
+      "price_usd": 180.87
     },
     {
       "isin": "",
@@ -247,7 +247,7 @@
       "price": null,
       "is_cash": false,
       "key": "TSLA US EQUITY",
-      "price_usd": 349.02
+      "price_usd": 347.87
     },
     {
       "isin": "",
@@ -260,7 +260,7 @@
       "price": null,
       "is_cash": false,
       "key": "XLV US EQUITY",
-      "price_usd": 183.81
+      "price_usd": 179.64
     },
     {
       "isin": "",
@@ -273,7 +273,7 @@
       "price": null,
       "is_cash": false,
       "key": "KO US EQUITY",
-      "price_usd": 96.08
+      "price_usd": 95.18
     },
     {
       "isin": "",
@@ -286,7 +286,7 @@
       "price": null,
       "is_cash": false,
       "key": "PANW US EQUITY",
-      "price_usd": 455.87
+      "price_usd": 439.12
     },
     {
       "isin": "",
@@ -299,7 +299,7 @@
       "price": null,
       "is_cash": false,
       "key": "LIN US EQUITY",
-      "price_usd": 519.96
+      "price_usd": 507.98
     },
     {
       "isin": "",
@@ -312,7 +312,7 @@
       "price": null,
       "is_cash": false,
       "key": "JPM US EQUITY",
-      "price_usd": 312.69
+      "price_usd": 303.18
     },
     {
       "isin": "",
@@ -325,7 +325,7 @@
       "price": null,
       "is_cash": false,
       "key": "IBM US EQUITY",
-      "price_usd": 283.59
+      "price_usd": 278.38
     },
     {
       "isin": "",
@@ -338,7 +338,7 @@
       "price": null,
       "is_cash": false,
       "key": "SBUX US EQUITY",
-      "price_usd": 108.08
+      "price_usd": 104.19
     },
     {
       "isin": "",
@@ -351,7 +351,7 @@
       "price": null,
       "is_cash": false,
       "key": "RTX US EQUITY",
-      "price_usd": 205.62
+      "price_usd": 204.72
     },
     {
       "isin": "",
@@ -364,7 +364,7 @@
       "price": null,
       "is_cash": false,
       "key": "BE US EQUITY",
-      "price_usd": 193.59
+      "price_usd": 180.31
     },
     {
       "isin": "",
@@ -377,7 +377,7 @@
       "price": null,
       "is_cash": false,
       "key": "MA US EQUITY",
-      "price_usd": 676.7
+      "price_usd": 663.34
     },
     {
       "isin": "",
@@ -390,7 +390,7 @@
       "price": null,
       "is_cash": false,
       "key": "CRWD US EQUITY",
-      "price_usd": 246.37
+      "price_usd": 234.57
     },
     {
       "isin": "",
@@ -403,7 +403,7 @@
       "price": null,
       "is_cash": false,
       "key": "XOM US EQUITY",
-      "price_usd": 163.31
+      "price_usd": 161.01
     },
     {
       "isin": "",
@@ -416,7 +416,7 @@
       "price": null,
       "is_cash": false,
       "key": "LMT US EQUITY",
-      "price_usd": 621.81
+      "price_usd": 618.35
     },
     {
       "isin": "",
@@ -429,7 +429,7 @@
       "price": null,
       "is_cash": false,
       "key": "TXN US EQUITY",
-      "price_usd": 284.52
+      "price_usd": 269.79
     },
     {
       "isin": "",
@@ -442,7 +442,7 @@
       "price": null,
       "is_cash": false,
       "key": "MRK US EQUITY",
-      "price_usd": 141.91
+      "price_usd": 139.48
     },
     {
       "isin": "",
@@ -455,7 +455,7 @@
       "price": null,
       "is_cash": false,
       "key": "ANT US EQUITY",
-      "price_usd": 118.47
+      "price_usd": 116.2
     },
     {
       "isin": "",
@@ -468,7 +468,7 @@
       "price": null,
       "is_cash": false,
       "key": "COST US EQUITY",
-      "price_usd": 1081.25
+      "price_usd": 1066.32
     },
     {
       "isin": "",
@@ -481,7 +481,7 @@
       "price": null,
       "is_cash": false,
       "key": "ABBV US EQUITY",
-      "price_usd": 291.54
+      "price_usd": 293.04
     },
     {
       "isin": "",
@@ -494,7 +494,7 @@
       "price": null,
       "is_cash": false,
       "key": "WTRG US EQUITY",
-      "price_usd": 47.36
+      "price_usd": 47.66
     },
     {
       "isin": "",
@@ -507,7 +507,7 @@
       "price": null,
       "is_cash": false,
       "key": "MS US EQUITY",
-      "price_usd": 168.44
+      "price_usd": 162.37
     },
     {
       "isin": "",
@@ -520,7 +520,7 @@
       "price": null,
       "is_cash": false,
       "key": "NEE US EQUITY",
-      "price_usd": 84.91
+      "price_usd": 82.43
     },
     {
       "isin": "",
@@ -533,7 +533,7 @@
       "price": null,
       "is_cash": false,
       "key": "MU US EQUITY",
-      "price_usd": 739.08
+      "price_usd": 709.77
     },
     {
       "isin": "",
@@ -546,7 +546,7 @@
       "price": null,
       "is_cash": false,
       "key": "H US EQUITY",
-      "price_usd": 196.36
+      "price_usd": 191.09
     },
     {
       "isin": "",
@@ -559,7 +559,7 @@
       "price": null,
       "is_cash": false,
       "key": "CSCO US EQUITY",
-      "price_usd": 120.57
+      "price_usd": 116.08
     },
     {
       "isin": "",
@@ -572,7 +572,7 @@
       "price": null,
       "is_cash": false,
       "key": "AAL US EQUITY",
-      "price_usd": 12.1
+      "price_usd": 11.82
     },
     {
       "isin": "",
@@ -585,7 +585,7 @@
       "price": null,
       "is_cash": false,
       "key": "ANET US EQUITY",
-      "price_usd": 195.0
+      "price_usd": 188.07
     },
     {
       "isin": "",
@@ -598,7 +598,7 @@
       "price": null,
       "is_cash": false,
       "key": "ABT US EQUITY",
-      "price_usd": 105.08
+      "price_usd": 103.18
     },
     {
       "isin": "",
@@ -611,7 +611,7 @@
       "price": null,
       "is_cash": false,
       "key": "DIS US EQUITY",
-      "price_usd": 133.17
+      "price_usd": 132.41
     },
     {
       "isin": "",
@@ -624,7 +624,7 @@
       "price": null,
       "is_cash": false,
       "key": "ETN US EQUITY",
-      "price_usd": 336.56
+      "price_usd": 319.93
     },
     {
       "isin": "",
@@ -637,7 +637,7 @@
       "price": null,
       "is_cash": false,
       "key": "CME US EQUITY",
-      "price_usd": 323.36
+      "price_usd": 320.43
     },
     {
       "isin": "",
@@ -650,7 +650,7 @@
       "price": null,
       "is_cash": false,
       "key": "GEV US EQUITY",
-      "price_usd": 741.49
+      "price_usd": 691.76
     },
     {
       "isin": "",
@@ -663,7 +663,7 @@
       "price": null,
       "is_cash": false,
       "key": "TMO US EQUITY",
-      "price_usd": 696.4
+      "price_usd": 673.88
     },
     {
       "isin": "",
@@ -676,7 +676,7 @@
       "price": null,
       "is_cash": false,
       "key": "HOOD US EQUITY",
-      "price_usd": 74.35
+      "price_usd": 69.2
     },
     {
       "isin": "",
@@ -689,7 +689,7 @@
       "price": null,
       "is_cash": false,
       "key": "ACN US EQUITY",
-      "price_usd": 243.7
+      "price_usd": 240.05
     },
     {
       "isin": "",
@@ -702,7 +702,7 @@
       "price": null,
       "is_cash": false,
       "key": "WFC US EQUITY",
-      "price_usd": 79.37
+      "price_usd": 76.81
     },
     {
       "isin": "",
@@ -715,7 +715,7 @@
       "price": null,
       "is_cash": false,
       "key": "NET US EQUITY",
-      "price_usd": 349.6
+      "price_usd": 330.87
     },
     {
       "isin": "",
@@ -728,7 +728,7 @@
       "price": null,
       "is_cash": false,
       "key": "CAT US EQUITY",
-      "price_usd": 574.87
+      "price_usd": 530.2
     },
     {
       "isin": "",
@@ -741,7 +741,7 @@
       "price": null,
       "is_cash": false,
       "key": "LUV US EQUITY",
-      "price_usd": 42.84
+      "price_usd": 40.94
     },
     {
       "isin": "",
@@ -754,7 +754,7 @@
       "price": null,
       "is_cash": false,
       "key": "AMGN US EQUITY",
-      "price_usd": 481.92
+      "price_usd": 471.67
     },
     {
       "isin": "",
@@ -767,7 +767,7 @@
       "price": null,
       "is_cash": false,
       "key": "SNDK US EQUITY",
-      "price_usd": 93.42
+      "price_usd": 85.43
     },
     {
       "isin": "",
@@ -780,7 +780,7 @@
       "price": null,
       "is_cash": false,
       "key": "AMAT US EQUITY",
-      "price_usd": 325.98
+      "price_usd": 296.9
     },
     {
       "isin": "",
@@ -793,7 +793,7 @@
       "price": null,
       "is_cash": false,
       "key": "GM US EQUITY",
-      "price_usd": 83.08
+      "price_usd": 81.73
     },
     {
       "isin": "",
@@ -806,7 +806,7 @@
       "price": null,
       "is_cash": false,
       "key": "LNG US EQUITY",
-      "price_usd": 323.4
+      "price_usd": 320.84
     }
   ]
 }
