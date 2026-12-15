@@ -30,6 +30,13 @@ Active ETF 일별 전체 구성종목 수집기 (다중 운용사·다중 ETF �
       자체를 IP 대역 기준으로 차단하는 걸로 추정) 이 API로 전면 교체함. 처음엔 헤더 없이 바로 됐고
       응답도 더 친절했음(현재가·비중이 이미 숫자). `itemId`가 바로 펀드 ISIN이라 어느 운용사
       펀드든 이 API 하나로 다 됨 — RISE 코리아전략산업액티브도 이렇게 추가함.
+      📌 2026-12-15: 사용자가 브라우저에서 찾은 새 URL 형식(`etfpdf`에 fundCd·repFundCd·
+      etfLtypeCd·etfStypeCd 등 추가 파라미터 포함)을 ETFS의 `funetf_params`로 넣어 6종
+      (미국나스닥·SOL·TIME S&P500·TIGER·RISE·밸류업)을 전부 funetf 경유로 전환함. 예전 403은
+      이 추가 파라미터 누락 때문이었을 수도 있음(미검증 — Actions 실행 결과로 확인). TIME
+      나스닥100은 URL을 못 받아 기존 time provider 유지. 롤백: ETF의 `legacy` 값으로 되돌리면 됨.
+      소스가 바뀌어도 diff가 안 끊기도록 `bridge_keys()`가 isin→ticker→이름 순으로 이전
+      스냅샷의 key를 재사용함(로그 `[key]` 줄 참고).
       ⚠️⚠️ **2026-12-07 기준 funetf.co.kr 쪽도 GitHub Actions에서 403으로 막히기 시작함**
       (TIGER·RISE 둘 다 — 로그상 2026-11-24 이후로 전부 실패, 재시도 3번 다 403). 미래에셋 ajax
       때와 똑같은 패턴이라 funetf도 Actions 실행 서버의 IP 대역을 자체적으로 차단 목록에 올린
@@ -81,7 +88,9 @@ from pathlib import Path
 # ticker: 거래소 단축코드(표시용)
 # issuer: 화면 하단 "데이터 출처" 문구에 쓰이는 운용사명
 ETFS = [
-    {"slug": "us-nasdaq", "provider": "samsung", "fid": "2ETFQ1", "ticker": "0015B0",
+    {"slug": "us-nasdaq", "provider": "funetf", "fid": "KR70015B0004", "ticker": "0015B0",
+     "funetf_params": {"fid": "2ETFQ1", "fundCd": "K553N9EH5654", "repFundCd": "K553N9EH5654", "etfLtypeCd": "12", "etfStypeCd": "1201"},
+     "legacy": {"provider": "samsung", "fid": "2ETFQ1"},
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US",
      "usd_price": True,
@@ -89,7 +98,9 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "sol-nexttech", "provider": "sol", "fid": "211099", "ticker": "0118S0",
+    {"slug": "sol-nexttech", "provider": "funetf", "fid": "KR70118S0001", "ticker": "0118S0",
+     "funetf_params": {"fundCd": "K55210EN6374", "repFundCd": "K55210EN6374", "etfLtypeCd": "12", "etfStypeCd": "1202"},
+     "legacy": {"provider": "sol", "fid": "211099"},
      "name": "SOL 미국넥스트테크TOP10액티브", "issuer": "신한자산운용",
      "start": "2025-10-28", "region": "US",
      "usd_price": True,
@@ -105,7 +116,9 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "time-sp500", "provider": "time", "fid": "5", "ticker": "426020",
+    {"slug": "time-sp500", "provider": "funetf", "fid": "KR7426020004", "ticker": "426020",
+     "funetf_params": {"fundCd": "K553J1DT1904", "repFundCd": "K553J1DT1904", "etfLtypeCd": "12", "etfStypeCd": "1201"},
+     "legacy": {"provider": "time", "fid": "5"},
      "name": "TIME 미국S&P500액티브", "issuer": "타임폴리오자산운용",
      "start": "2022-05-11", "region": "US",
      "usd_price": True,
@@ -113,18 +126,22 @@ ETFS = [
          {"k": "b1", "label": "S&P500", "sym": ["US500", "YAHOO:^GSPC"]},
      ]},
     {"slug": "tiger-koreatech", "provider": "funetf", "fid": "KR7471780007", "ticker": "471780",
+     "funetf_params": {"fundCd": "K55301E68232"},
      "name": "TIGER 코리아테크액티브", "issuer": "미래에셋자산운용",
      "start": "2023-11-28", "region": "KR",
      "benchmarks": [
          {"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]},
      ]},
     {"slug": "rise-strategy", "provider": "funetf", "fid": "KR70151P0002", "ticker": "0151P0",
+     "funetf_params": {"fundCd": "K55223ER2267", "repFundCd": "K55223ER2267", "etfLtypeCd": "11", "etfStypeCd": "1103"},
      "name": "RISE 코리아전략산업액티브", "issuer": "KB자산운용",
      "start": "2026-01-20", "region": "KR",
      "benchmarks": [
          {"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]},
      ]},
-    {"slug": "kr-valueup", "provider": "samsung", "fid": "2ETFP3", "ticker": "495230",
+    {"slug": "kr-valueup", "provider": "funetf", "fid": "KR7495230005", "ticker": "495230",
+     "funetf_params": {"fid": "2ETFP3", "fundCd": "K553N9EF9468", "repFundCd": "K553N9EF9468", "etfLtypeCd": "11", "etfStypeCd": "1102"},
+     "legacy": {"provider": "samsung", "fid": "2ETFP3"},
      "name": "KoAct 코리아밸류업액티브", "issuer": "삼성액티브자산운용",
      "start": "2024-11-04", "region": "KR",
      "benchmarks": [
@@ -566,7 +583,7 @@ def fetch_latest_available_sol(fid: str, start_yyyymmdd: str, is_us: bool, debug
 
 
 # ── 다운로드 + 파싱 (funetf.co.kr 공개 API) ──────────────────────────────
-def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3) -> list:
+def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3, extra: dict = None) -> list:
     """funetf.co.kr의 공개 API로 구성종목을 가져온다.
     원래는 미래에셋 공식 ajax(investments.miraeasset.com/.../prdct-item-list.ajax)를 썼는데
     GitHub Actions 실행 서버에서 계속 403(브라우저 헤더/세션을 갖춰도, 헤드리스 크롬으로도
@@ -583,7 +600,7 @@ def download_tiger(fund_cd: str, pdf_ymd: str, retries: int = 3) -> list:
         try:
             r = requests.get(
                 TIGER_API_URL,
-                params={"itemId": fund_cd, "etfPdfYmd": pdf_ymd},
+                params={"itemId": fund_cd, **{k: v for k, v in (extra or {}).items() if v}, "etfPdfYmd": pdf_ymd},
                 timeout=30,
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -665,14 +682,14 @@ def normalize_tiger(rows: list, pdf_ymd: str, debug: bool = False, is_us: bool =
     return base_date, holdings
 
 
-def fetch_latest_available_tiger(fid: str, start_yyyymmdd: str, debug: bool = False, is_us: bool = False):
+def fetch_latest_available_tiger(fid: str, start_yyyymmdd: str, debug: bool = False, is_us: bool = False, extra: dict = None):
     """오늘자가 아직 안 올라왔을 수 있어서(공시 지연 등), 실패/빈 응답이면 하루씩 거슬러
     올라가며 최근 영업일 데이터를 찾는다(samsung/sol과 동일한 발상). 자동 갱신 경로 전용."""
     d = datetime.strptime(start_yyyymmdd, "%Y%m%d")
     for _ in range(LOOKBACK_DAYS + 1):
         ds = d.strftime("%Y%m%d")
         try:
-            rows = download_tiger(fid, ds)
+            rows = download_tiger(fid, ds, extra=extra)
             date_iso, holdings = normalize_tiger(rows, ds, debug=debug, is_us=is_us)
             if holdings:
                 return date_iso, holdings
@@ -796,6 +813,26 @@ def normalize_time(raw, debug: bool = False):
 
 
 # ── 변동 계산 (수량 중심) ────────────────────────────────────────────────
+def bridge_keys(cur: list, prev: list) -> int:
+    """소스를 funetf로 옮겨도 diff가 끊기지 않도록, 이전 스냅샷에 같은 종목이 있으면 그 key를 재사용.
+    매칭 순서: isin → ticker → 이름. 못 찾으면 현재 key 그대로(진짜 신규 편입으로 취급).
+    (funetf 응답의 isin/ticker/이름 표기가 이전 소스와 다르면 매칭이 안 될 수 있음 — 로그의
+    [key] 줄 숫자가 보유종목 수보다 많이 적으면 전환일에 가짜 편입/편출이 찍힌 것.)"""
+    ph = prev or []   # load_snapshot()이 돌려주는 holdings 리스트
+    by_isin = {h["isin"]: h["key"] for h in ph if h.get("isin")}
+    by_tk = {h["ticker"]: h["key"] for h in ph if h.get("ticker") and not h.get("is_cash")}
+    by_nm = {(h.get("name") or "").strip().lower(): h["key"] for h in ph}
+    changed = 0
+    for h in cur:
+        k = (by_isin.get(h.get("isin")) if h.get("isin") else None) \
+            or (by_tk.get(h.get("ticker")) if h.get("ticker") and not h.get("is_cash") else None) \
+            or by_nm.get((h.get("name") or "").strip().lower())
+        if k and k != h["key"]:
+            h["key"] = k
+            changed += 1
+    return changed
+
+
 def diff(cur, prev):
     if not prev:
         return {"added": [], "removed": [], "bought": [], "sold": []}
@@ -1013,12 +1050,12 @@ def process_etf(etf: dict, start: str, debug: bool = False, skip_perf: bool = Fa
         try:
             is_us = bool(etf.get("usd_price"))
             if allow_lookback:
-                date_iso, holdings = fetch_latest_available_tiger(etf["fid"], start, debug=debug, is_us=is_us)
+                date_iso, holdings = fetch_latest_available_tiger(etf["fid"], start, debug=debug, is_us=is_us, extra=etf.get("funetf_params"))
             else:
                 # 백필: etfPdfYmd로 특정 날짜를 요청. 응답에 날짜 필드가 없어서 요청한 날짜를
                 # 그대로 기준일로 씀(samsung/time과 동일 방식) — 실제 과거 조회 지원 여부는
                 # 백필 결과의 날짜별 값 변화로 확인할 것.
-                rows = download_tiger(etf["fid"], start)
+                rows = download_tiger(etf["fid"], start, extra=etf.get("funetf_params"))
                 date_iso, holdings = normalize_tiger(rows, start, debug=debug, is_us=is_us)
         except Exception as e:
             print(f"  [skip] funetf API 요청/파싱 실패: {e}")
@@ -1056,6 +1093,10 @@ def process_etf(etf: dict, start: str, debug: bool = False, skip_perf: bool = Fa
     prev_dates = [d for d in existing_dates(snap_dir) if d < date_iso]
     prev_date = prev_dates[-1] if prev_dates else None
     prev = load_snapshot(snap_dir, prev_date) if prev_date else None
+    if provider == "funetf" and prev:
+        n = bridge_keys(holdings, prev)
+        if n:
+            print(f"  [key] 이전 스냅샷 키 체계에 맞춰 {n}종목 key 변환(소스 전환 연속성)")
 
     snap = {"date": date_iso, "ticker": etf["ticker"], "fund_id": etf["fid"],
             "name": etf["name"],
