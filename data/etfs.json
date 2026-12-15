@@ -3,20 +3,20 @@
     "slug": "us-nasdaq",
     "name": "KoAct 미국나스닥성장기업액티브",
     "ticker": "0015B0",
-    "fid": "2ETFQ1",
+    "fid": "KR70015B0004",
     "start": "2025-02-25",
     "region": "US",
-    "provider": "samsung",
+    "provider": "funetf",
     "issuer": "삼성액티브자산운용"
   },
   {
     "slug": "sol-nexttech",
     "name": "SOL 미국넥스트테크TOP10액티브",
     "ticker": "0118S0",
-    "fid": "211099",
+    "fid": "KR70118S0001",
     "start": "2025-10-28",
     "region": "US",
-    "provider": "sol",
+    "provider": "funetf",
     "issuer": "신한자산운용"
   },
   {
@@ -33,10 +33,10 @@
     "slug": "time-sp500",
     "name": "TIME 미국S&P500액티브",
     "ticker": "426020",
-    "fid": "5",
+    "fid": "KR7426020004",
     "start": "2022-05-11",
     "region": "US",
-    "provider": "time",
+    "provider": "funetf",
     "issuer": "타임폴리오자산운용"
   },
   {
@@ -63,10 +63,10 @@
     "slug": "kr-valueup",
     "name": "KoAct 코리아밸류업액티브",
     "ticker": "495230",
-    "fid": "2ETFP3",
+    "fid": "KR7495230005",
     "start": "2024-11-04",
     "region": "KR",
-    "provider": "samsung",
+    "provider": "funetf",
     "issuer": "삼성액티브자산운용"
   }
 ]

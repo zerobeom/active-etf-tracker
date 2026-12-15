@@ -54,7 +54,8 @@
       "amount": 34537047.0,
       "price": null,
       "is_cash": false,
-      "key": "META US EQUITY"
+      "key": "META US EQUITY",
+      "price_usd": 659.14
     },
     {
       "isin": "",
