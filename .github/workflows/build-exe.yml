@@ -25,7 +25,7 @@ jobs:
       - name: exe 만들기
         working-directory: desktop
         run: >
-          pyinstaller --noconfirm --onefile --console --name ActiveETF
+          pyinstaller --noconfirm --onefile --console --name ActiveETF --icon icon.ico
           --add-data "web;web"
           --collect-submodules FinanceDataReader
           --collect-all curl_cffi
