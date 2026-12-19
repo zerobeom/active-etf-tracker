@@ -13,15 +13,32 @@ import zipfile
 from datetime import datetime, date, timedelta
 from pathlib import Path
 
-# ── 저장 위치: 문서\ActiveETF\data ─────────────────────────────────────────
-HOME = Path.home()
-DOCS = HOME / "Documents"
-if not DOCS.exists():
-    DOCS = HOME
-APP_DIR = DOCS / "ActiveETF"
+# ── 저장 위치 ─────────────────────────────────────────────────────────────
+# exe가 있는 폴더(예: D:\재테크\Active ETF Tracker)를 기준으로
+#   ETF 구성종목 데이터\{ETF별 폴더}\*.xls   ← 사용자가 받은 엑셀 원본
+#   프로그램 데이터\data\...                 ← 프로그램이 만드는 기록(JSON)
+#   프로그램 데이터\backup\...               ← 백업 zip
+import os
+import sys
+
+
+def _base_dir() -> Path:
+    if os.environ.get("ACTIVE_ETF_HOME"):
+        return Path(os.environ["ACTIVE_ETF_HOME"])
+    if getattr(sys, "frozen", False):              # exe로 실행 중
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent         # 파이썬으로 직접 실행(개발용)
+
+
+BASE_DIR = _base_dir()
+SOURCE_DIR = BASE_DIR / "ETF 구성종목 데이터"
+APP_DIR = BASE_DIR / "프로그램 데이터"
 DATA = APP_DIR / "data"
 BACKUP_DIR = APP_DIR / "backup"
 TICKER_MAP_FILE = DATA / "us_ticker_map.json"   # 직접 입력한 미국 종목명 -> 티커
+IMPORTED_FILE = APP_DIR / "imported_files.json"  # 이미 읽은 엑셀 목록
+OLD_APP_DIR = Path.home() / "Documents" / "ActiveETF"   # v1.0.0 저장 위치(있으면 옮겨옴)
+EXCEL_EXT = (".xls", ".xlsx", ".htm", ".html")
 
 GITHUB_ZIPS = [
     "https://codeload.github.com/zerobeom/active-etf-tracker/zip/refs/heads/main",
@@ -32,7 +49,7 @@ GITHUB_ZIPS = [
 # match: 파일명/파일 내용에서 이 ETF를 알아보는 단서
 # kind : 엑셀 형식(samsung / sol / time / tiger / rise)
 ETFS = [
-    {"slug": "us-nasdaq", "kind": "samsung", "ticker": "0015B0", "fid": "2ETFQ1",
+    {"slug": "us-nasdaq", "folder": "KoAct미국나스닥성장기업액티브", "kind": "samsung", "ticker": "0015B0", "fid": "2ETFQ1",
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US", "provider": "samsung", "usd_price": True,
      "match": ["나스닥성장", "미국나스닥성장기업"],
@@ -40,7 +57,7 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "sol-nexttech", "kind": "sol", "ticker": "0118S0", "fid": "211099",
+    {"slug": "sol-nexttech", "folder": "SOL 미국넥스트테크TOP10액티브", "kind": "sol", "ticker": "0118S0", "fid": "211099",
      "name": "SOL 미국넥스트테크TOP10액티브", "issuer": "신한자산운용",
      "start": "2025-10-28", "region": "US", "provider": "sol", "usd_price": True,
      "match": ["넥스트테크", "NEXTTECH"],
@@ -48,24 +65,24 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "time-sp500", "kind": "time", "ticker": "426020", "fid": "5",
+    {"slug": "time-sp500", "folder": "TIME 미국S&P500액티브", "kind": "time", "ticker": "426020", "fid": "5",
      "name": "TIME 미국S&P500액티브", "issuer": "타임폴리오자산운용",
      "start": "2022-05-11", "region": "US", "provider": "time", "usd_price": True,
      "match": ["S&P500", "SP500", "S&P 500", "S＆P500"],
      "benchmarks": [
          {"k": "b1", "label": "S&P500", "sym": ["US500", "YAHOO:^GSPC"]},
      ]},
-    {"slug": "tiger-koreatech", "kind": "tiger", "ticker": "471780", "fid": "KR7471780007",
+    {"slug": "tiger-koreatech", "folder": "TIGER 코리아테크액티브", "kind": "tiger", "ticker": "471780", "fid": "KR7471780007",
      "name": "TIGER 코리아테크액티브", "issuer": "미래에셋자산운용",
      "start": "2023-11-28", "region": "KR", "provider": "tiger",
      "match": ["코리아테크", "TIGER", "미래에셋"],
      "benchmarks": [{"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]}]},
-    {"slug": "rise-strategy", "kind": "rise", "ticker": "0151P0", "fid": "KR70151P0002",
+    {"slug": "rise-strategy", "folder": "RISE 코리아전략산업액티브", "kind": "rise", "ticker": "0151P0", "fid": "KR70151P0002",
      "name": "RISE 코리아전략산업액티브", "issuer": "KB자산운용",
      "start": "2026-01-20", "region": "KR", "provider": "rise",
      "match": ["전략산업", "44K0", "RISE"],
      "benchmarks": [{"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]}]},
-    {"slug": "kr-valueup", "kind": "samsung", "ticker": "495230", "fid": "2ETFP3",
+    {"slug": "kr-valueup", "folder": "KoAct코리아밸류업액티브", "kind": "samsung", "ticker": "495230", "fid": "2ETFP3",
      "name": "KoAct 코리아밸류업액티브", "issuer": "삼성액티브자산운용",
      "start": "2024-11-04", "region": "KR", "provider": "samsung",
      "match": ["밸류업", "VALUEUP"],
@@ -668,7 +685,8 @@ def status():
     for e in ETFS:
         d = existing_dates(e["slug"])
         out.append({"slug": e["slug"], "name": e["name"], "last": d[-1] if d else None, "count": len(d)})
-    return {"data_dir": str(DATA), "etfs": out, "has_data": any(x["count"] for x in out)}
+    return {"data_dir": str(APP_DIR), "source_dir": str(SOURCE_DIR), "etfs": out,
+            "has_data": any(x["count"] for x in out)}
 
 
 def backup():
@@ -717,9 +735,88 @@ def import_from_github(progress=print):
 
 
 def ensure_dirs():
+    # v1.0.0(문서\ActiveETF)에 저장된 기록이 있고 새 위치가 비어 있으면 그대로 옮겨옴
+    try:
+        if (OLD_APP_DIR / "data").exists() and not any((DATA).glob("*/snapshots/*.json")) \
+                and OLD_APP_DIR.resolve() != APP_DIR.resolve():
+            shutil.copytree(OLD_APP_DIR / "data", DATA, dirs_exist_ok=True)
+            print(f"[옮김] 예전 저장 위치({OLD_APP_DIR})의 기록을 가져왔어요.")
+    except Exception as e:
+        print("[옮김] 실패(건너뜀):", e)
+    if not SOURCE_DIR.exists():
+        for e in ETFS:
+            (SOURCE_DIR / e["folder"]).mkdir(parents=True, exist_ok=True)
     DATA.mkdir(parents=True, exist_ok=True)
     write_etfs_json()
     for e in ETFS:
         (DATA / e["slug"] / "snapshots").mkdir(parents=True, exist_ok=True)
-        if not (DATA / e["slug"] / "dates.json").exists():
-            write_json(DATA / e["slug"] / "dates.json", [])
+        try:
+            rebuild_latest(e["slug"])      # 파일을 직접 지우거나 옮겨도 날짜 목록이 실제 파일과 맞게
+        except Exception as ex:
+            print(f"[정리] {e['name']} 날짜 목록 재생성 실패: {ex}")
+
+
+# ── ETF별 폴더에서 새 엑셀 찾기 ──────────────────────────────────────────
+def slug_from_folder(folder_name: str):
+    t = folder_name.upper().replace(" ", "")
+    for e in ETFS:
+        if e["folder"].upper().replace(" ", "") == t:
+            return e["slug"]
+    for e in ETFS:
+        if any(k.upper().replace(" ", "") in t for k in e["match"] if k not in ("TIGER", "RISE")):
+            return e["slug"]
+    if "TIGER" in t:
+        return "tiger-koreatech"
+    if "RISE" in t:
+        return "rise-strategy"
+    return None
+
+
+def _imported():
+    return read_json(IMPORTED_FILE, {}) or {}
+
+
+def _file_sig(p: Path):
+    st = p.stat()
+    return {"mtime": int(st.st_mtime), "size": st.st_size}
+
+
+def scan_new_files():
+    """ETF 구성종목 데이터/{ETF폴더} 안에서 아직 읽지 않은(또는 바뀐) 엑셀을 찾는다."""
+    if not SOURCE_DIR.exists():
+        return {"source_dir": str(SOURCE_DIR), "exists": False, "files": []}
+    done = _imported()
+    found = []
+    for sub in sorted(p for p in SOURCE_DIR.iterdir() if p.is_dir()):
+        slug = slug_from_folder(sub.name)
+        for f in sorted(sub.rglob("*")):
+            if not f.is_file() or f.name.startswith(("~$", ".")) or f.suffix.lower() not in EXCEL_EXT:
+                continue
+            rel = f.relative_to(SOURCE_DIR).as_posix()
+            sig = _file_sig(f)
+            old = done.get(rel)
+            if old and old.get("mtime") == sig["mtime"] and old.get("size") == sig["size"]:
+                continue
+            found.append({"rel": rel, "name": f.name, "folder": sub.name, "slug": slug,
+                          "date_hint": date_from_filename(f.name), "mtime": sig["mtime"]})
+    found.sort(key=lambda x: (x["date_hint"] or "", x["folder"], x["name"]))
+    return {"source_dir": str(SOURCE_DIR), "exists": True, "files": found}
+
+
+def source_path(rel: str) -> Path:
+    p = (SOURCE_DIR / rel).resolve()
+    if SOURCE_DIR.resolve() not in p.parents:
+        raise ValueError("허용되지 않은 경로예요.")
+    return p
+
+
+def mark_imported(rel: str, status: str, slug=None, date_iso=None):
+    if not rel:
+        return
+    p = source_path(rel)
+    with _lock:
+        done = _imported()
+        rec = _file_sig(p) if p.exists() else {}
+        rec.update({"status": status, "slug": slug, "date": date_iso, "at": now_str()})
+        done[rel] = rec
+        write_json(IMPORTED_FILE, done)

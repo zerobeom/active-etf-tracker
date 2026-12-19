@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Active ETF Tracker (PC)</title>
+<title>Active ETF Tracker (PC)</title><link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 <style>
@@ -308,8 +308,8 @@
       <span class="eyebrow">Active ETF · 일별 포트폴리오 추적</span>
       <h1 id="etfTitle">미국나스닥성장기업액티브<span class="code num">0015B0</span></h1>
       <div class="listdate" id="listDate"></div>
-      <div class="updwrap" id="updWrap"><button id="uploadBtn" class="upd primary" type="button">📥 엑셀 올리기</button> <button id="statusBtn" class="upd" type="button">📋 ETF별 현황</button> <button id="folderBtn" class="upd" type="button">📁 데이터 폴더</button> <button id="backupBtn" class="upd" type="button">💾 백업</button><input type="file" id="fileInput" multiple accept=".xls,.xlsx,.html,.htm" hidden><span id="updHint" class="updhint"></span></div>
-      <div class="updnote" id="updNote">운용사 사이트에서 받은 구성종목 엑셀을 올리거나, 이 창에 파일을 끌어다 놓으세요. 여러 개를 한 번에 올려도 돼요.</div>
+      <div class="updwrap" id="updWrap"><button id="scanBtn" class="upd primary" type="button">🔄 새 파일 불러오기</button> <button id="uploadBtn" class="upd" type="button">📥 파일 직접 올리기</button> <button id="statusBtn" class="upd" type="button">📋 ETF별 현황</button> <button id="folderBtn" class="upd" type="button">📂 엑셀 폴더</button> <button id="backupBtn" class="upd" type="button">💾 백업</button><input type="file" id="fileInput" multiple accept=".xls,.xlsx,.html,.htm" hidden><span id="updHint" class="updhint"></span></div>
+      <div class="updnote" id="updNote">운용사에서 받은 엑셀을 <b>ETF 구성종목 데이터</b>의 ETF별 폴더에 넣고 <b>🔄 새 파일 불러오기</b>를 누르세요. 이 창에 파일을 끌어다 놓아도 돼요.</div>
       <div class="updstamp" id="lastUpd"></div>
       <button id="logoutBtn" type="button" class="upd" style="display:none;margin-top:8px">로그아웃</button>
     </div>
@@ -326,7 +326,7 @@
   </header>
 
   <div class="demo-banner" id="demoBanner">
-    <b>예시 화면입니다.</b> 아직 저장된 데이터가 없어요 — <b>📋 ETF별 현황 → GitHub 기존 기록 가져오기</b>로 지금까지의 기록을 받아오거나, <b>📥 엑셀 올리기</b>로 시작하세요.
+    <b>예시 화면입니다.</b> 아직 저장된 데이터가 없어요 — <b>📋 ETF별 현황 → GitHub 기존 기록 가져오기</b>로 지금까지의 기록을 받아오거나, <b>🔄 새 파일 불러오기</b>로 시작하세요.
   </div>
 
   <div class="tablehead tight"><h2>포트폴리오 변동 내역</h2><button type="button" id="csvBtn" class="upd">⬇ 다운로드</button></div>
@@ -942,7 +942,7 @@ function showEmpty(){
   $("#band").innerHTML=""; $("#changeLists").innerHTML=""; $("#count").textContent="";
   const pb=$("#perf"); pb.style.display="none"; pb.innerHTML="";
   $("#lastUpd").textContent="";
-  $("#table").innerHTML=`<div style="padding:26px 16px;color:var(--muted);text-align:center;font-size:13px;line-height:1.7">이 ETF는 아직 데이터가 없습니다.<br>위의 <b>📥 엑셀 올리기</b>로 구성종목 엑셀을 넣거나, <b>📋 ETF별 현황</b>에서 <b>GitHub 기존 기록 가져오기</b>를 눌러주세요.</div>`;
+  $("#table").innerHTML=`<div style="padding:26px 16px;color:var(--muted);text-align:center;font-size:13px;line-height:1.7">이 ETF는 아직 데이터가 없습니다.<br>위의 <b>🔄 새 파일 불러오기</b>나 <b>📥 파일 직접 올리기</b>로 구성종목 엑셀을 넣거나, <b>📋 ETF별 현황</b>에서 <b>GitHub 기존 기록 가져오기</b>를 눌러주세요.</div>`;
 }
 
 async function recompute(){
@@ -1222,36 +1222,57 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
   mback.addEventListener("click",function(e){ if(e.target===mback && !CUR) close(); });
 
   function startFiles(files){
-    QUEUE=Array.prototype.slice.call(files||[]).filter(function(f){return f&&f.size;});
+    QUEUE=Array.prototype.slice.call(files||[]).filter(function(f){return f&&f.size;}).map(function(f){return {file:f,name:f.name};});
+    if(!QUEUE.length) return;
+    LAST=null; next();
+  }
+  function startPaths(list){
+    QUEUE=(list||[]).map(function(x){return {rel:x.rel,name:x.name,slug:x.slug,folder:x.folder};});
     if(!QUEUE.length) return;
     LAST=null; next();
   }
   async function next(){
     if(!QUEUE.length){ CUR=null; return done(); }
-    var f=QUEUE.shift(); CUR={file:f, buf:await f.arrayBuffer()};
-    await doPreview();
+    var it=QUEUE.shift(); CUR=it;
+    if(it.file) it.buf=await it.file.arrayBuffer();
+    await doPreview(it.slug||null);
   }
   async function doPreview(slug,date){
-    var f=CUR.file;
+    var f=CUR;
     open(`<h3>엑셀 읽는 중…</h3><div class="sub">${esc(f.name)}</div>`);
-    var h={"X-Filename":encodeURIComponent(f.name)};
-    if(slug) h["X-Slug"]=slug; if(date) h["X-Date"]=date;
     var r;
-    try{ r=await (await fetch("/api/preview",{method:"POST",headers:h,body:CUR.buf})).json(); }
-    catch(e){ r={ok:false,error:"프로그램과 연결이 끊겼어요. 검은 창이 켜져 있는지 확인해 주세요."}; }
+    try{
+      if(f.rel){
+        r=await (await fetch("/api/preview-path",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rel:f.rel,slug:slug||"",date:date||""})})).json();
+      }else{
+        var h={"X-Filename":encodeURIComponent(f.name)};
+        if(slug) h["X-Slug"]=slug; if(date) h["X-Date"]=date;
+        r=await (await fetch("/api/preview",{method:"POST",headers:h,body:f.buf})).json();
+      }
+    }catch(e){ r={ok:false,error:"프로그램과 연결이 끊겼어요. 검은 창이 켜져 있는지 확인해 주세요."}; }
     CUR.res=r; render();
+  }
+  function skipBtns(left){
+    return CUR.rel
+      ? `<button class="upd" id="mNever" title="이 파일은 다음부터 묻지 않아요">다시 묻지 않기</button><button class="upd" id="mSkip">${left?"나중에":"닫기"}</button>`
+      : `<button class="upd" id="mSkip">${left?"건너뛰기":"취소"}</button>`;
+  }
+  function bindSkip(){
+    document.getElementById("mSkip").onclick=function(){ next(); };
+    var nv=document.getElementById("mNever");
+    if(nv) nv.onclick=async function(){ await fetch("/api/skip-file",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rel:CUR.rel})}); next(); };
   }
   function etfSelect(r,sel){
     return `<select id="mSlug">${(r.etfs||[]).map(e=>`<option value="${e.slug}" ${e.slug===sel?"selected":""}>${esc(e.name)}</option>`).join("")}</select>`;
   }
   function render(){
-    var r=CUR.res, f=CUR.file, left=QUEUE.length;
-    var head=`<h3>엑셀 올리기${left?` <span style="font-size:12px;color:var(--muted);font-weight:500">(남은 파일 ${left}개)</span>`:""}</h3><div class="sub">${esc(f.name)}</div>`;
+    var r=CUR.res, f=CUR, left=QUEUE.length;
+    var head=`<h3>엑셀 불러오기${left?` <span style="font-size:12px;color:var(--muted);font-weight:500">(남은 파일 ${left}개)</span>`:""}</h3><div class="sub">${f.folder?esc(f.folder)+" › ":""}${esc(f.name)}</div>`;
     if(!r.ok){
       var body=`<div class="merr">${esc(r.error||"읽지 못했어요.")}</div>`;
       if(r.need_slug) body+=`<div class="mrow"><label>ETF</label>${etfSelect(r,"")}</div>`;
-      open(head+body+`<div class="mbtns"><button class="upd" id="mSkip">${left?"이 파일 건너뛰기":"닫기"}</button>${r.need_slug?'<button class="upd primary" id="mRetry">이 ETF로 다시 읽기</button>':""}</div>`);
-      document.getElementById("mSkip").onclick=function(){ next(); };
+      open(head+body+`<div class="mbtns">${skipBtns(left)}${r.need_slug?'<button class="upd primary" id="mRetry">이 ETF로 다시 읽기</button>':""}</div>`);
+      bindSkip();
       var rt=document.getElementById("mRetry"); if(rt) rt.onclick=function(){ doPreview(document.getElementById("mSlug").value); };
       return;
     }
@@ -1267,9 +1288,9 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       `<div class="mtop">${r.prev_date?`비교 대상: <b>${r.prev_date}</b> 자료`:"이 ETF의 첫 자료예요."} · 비중 합계 ${r.weight_sum}%`+
       line("added","편입:")+line("removed","편출:")+
       `<div style="margin-top:4px">상위 종목: ${(r.top||[]).map(t=>`${esc(t.name)} ${t.weight!=null?t.weight.toFixed(2)+"%":""}`).join(" · ")}</div></div>`+
-      `<div class="mbtns"><button class="upd" id="mSkip">${left?"건너뛰기":"취소"}</button><button class="upd primary" id="mSave">저장</button></div>`;
+      `<div class="mbtns">${skipBtns(left)}<button class="upd primary" id="mSave">저장</button></div>`;
     open(html);
-    document.getElementById("mSkip").onclick=function(){ next(); };
+    bindSkip();
     document.getElementById("mSlug").onchange=function(){ doPreview(this.value, document.getElementById("mDate").value); };
     document.getElementById("mDate").onchange=function(){ doPreview(document.getElementById("mSlug").value, this.value); };
     document.getElementById("mSave").onclick=doSave;
@@ -1279,7 +1300,7 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
     var tk={}; document.querySelectorAll(".mTk").forEach(function(i){ if(i.value.trim()) tk[i.getAttribute("data-name")]=i.value.trim(); });
     var btn=document.getElementById("mSave"); btn.disabled=true; btn.textContent="저장 중…";
     var s;
-    try{ s=await (await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:r.token,slug:slug,date:date,tickers:tk})})).json(); }
+    try{ s=await (await fetch("/api/save",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:r.token,slug:slug,date:date,tickers:tk,rel:CUR.rel||""})})).json(); }
     catch(e){ s={ok:false,error:"저장 실패: 프로그램과 연결이 끊겼어요."}; }
     if(!s.ok){ btn.disabled=false; btn.textContent="저장"; alert(s.error||"저장하지 못했어요."); return; }
     LAST={slug:slug,date:date};
@@ -1295,9 +1316,30 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       if(LAST){
         var known=(typeof ETFS!=="undefined"&&ETFS&&ETFS.length);
         if(!known){ location.reload(); return; }
+        var db=document.getElementById("demoBanner"); if(db && db.classList.contains("show")){ location.reload(); return; }
         document.getElementById("etf").value=LAST.slug; await selectEtf(LAST.slug);
       }
     }catch(e){ location.reload(); }
+  }
+
+  // 새 파일 찾기
+  async function scan(auto){
+    var s; try{ s=await (await fetch("/api/scan")).json(); }catch(e){ return; }
+    if(!s.exists){
+      if(!auto) open(`<h3>엑셀 폴더가 없어요</h3><div class="merr">${esc(s.source_dir)} 폴더를 찾지 못했어요.</div><div class="mtop">exe 파일을 <b>Active ETF Tracker</b> 폴더 안(‘ETF 구성종목 데이터’ 폴더 옆)에 두고 실행해 주세요.</div><div class="mbtns"><button class="upd primary" id="mOk">확인</button></div>`), document.getElementById("mOk").onclick=close;
+      return;
+    }
+    if(!s.files.length){
+      if(!auto){ var h=document.getElementById("updHint"); h.textContent="새 파일이 없어요 ("+new Date().toLocaleTimeString()+")"; }
+      return;
+    }
+    var rows=s.files.map(function(f){ return `<tr><td>${esc(f.folder)}</td><td>${esc(f.name)}</td></tr>`; }).join("");
+    open(`<h3>새 엑셀 ${s.files.length}개를 찾았어요</h3><div class="sub">${esc(s.source_dir)}</div>`+
+      `<table class="mtbl"><tr><th>폴더</th><th>파일</th></tr>${rows}</table>`+
+      `<div class="mtop" style="margin-top:10px">하나씩 확인 창이 뜨고, 저장한 파일은 다음부터 다시 묻지 않아요.</div>`+
+      `<div class="mbtns"><button class="upd" id="mLater">나중에</button><button class="upd primary" id="mGo">불러오기</button></div>`);
+    document.getElementById("mLater").onclick=close;
+    document.getElementById("mGo").onclick=function(){ startPaths(s.files); };
   }
 
   // 현황 창
@@ -1309,12 +1351,13 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       return `<tr><td>${esc(e.name)}</td><td class="${stale?"stale":""}">${e.last?e.last+" ("+dow(e.last)+")":"없음"}</td><td style="text-align:right">${e.count}</td></tr>`;
     }).join("");
     var imp=s.import||{};
-    open(`<h3>ETF별 현황</h3><div class="sub">데이터 폴더: ${esc(s.data_dir)} · 프로그램 v${esc(s.version)}</div>`+
+    open(`<h3>ETF별 현황</h3><div class="sub">엑셀 폴더: ${esc(s.source_dir)}<br>기록 폴더: ${esc(s.data_dir)} · 프로그램 v${esc(s.version)}</div>`+
       `<table class="mtbl"><tr><th>ETF</th><th>마지막 자료</th><th style="text-align:right">저장된 날짜 수</th></tr>${rows}</table>`+
       `<div class="mtop" style="margin-top:12px">빨간 날짜는 4일 넘게 새 자료가 없다는 뜻이에요.</div>`+
       `<div class="mwarn" style="background:var(--panel2);border-color:var(--line);color:var(--text)"><b>GitHub 기존 기록 가져오기</b><br>예전 웹사이트(GitHub)에 쌓인 과거 기록을 한 번에 받아와요. 이미 있는 날짜는 건드리지 않아요.<div id="impMsg" style="margin-top:6px;color:var(--muted)">${esc(imp.msg||"")}</div></div>`+
-      `<div class="mbtns"><button class="upd" id="mPerf">수익률 다시 계산</button><button class="upd" id="mImp" ${imp.running?"disabled":""}>GitHub 기록 가져오기</button><button class="upd primary" id="mOk">닫기</button></div>`);
+      `<div class="mbtns"><button class="upd" id="mData">📁 기록 폴더</button><button class="upd" id="mPerf">수익률 다시 계산</button><button class="upd" id="mImp" ${imp.running?"disabled":""}>GitHub 기록 가져오기</button><button class="upd primary" id="mOk">닫기</button></div>`);
     document.getElementById("mOk").onclick=close;
+    document.getElementById("mData").onclick=function(){ fetch("/api/open-folder",{method:"POST"}); };
     document.getElementById("mPerf").onclick=async function(){ await fetch("/api/refresh-perf",{method:"POST"}); this.textContent="계산 중… (1분쯤 뒤 새로고침)"; this.disabled=true; };
     document.getElementById("mImp").onclick=async function(){
       this.disabled=true; await fetch("/api/import",{method:"POST"});
@@ -1329,7 +1372,8 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
   document.getElementById("uploadBtn").onclick=function(){ document.getElementById("fileInput").click(); };
   document.getElementById("fileInput").onchange=function(){ startFiles(this.files); this.value=""; };
   document.getElementById("statusBtn").onclick=showStatus;
-  document.getElementById("folderBtn").onclick=function(){ fetch("/api/open-folder",{method:"POST"}); };
+  document.getElementById("folderBtn").onclick=function(){ fetch("/api/open-source",{method:"POST"}); };
+  document.getElementById("scanBtn").onclick=function(){ scan(false); };
   document.getElementById("backupBtn").onclick=async function(){
     var h=document.getElementById("updHint"); h.textContent="백업 중…";
     var r=await (await fetch("/api/backup",{method:"POST"})).json();
@@ -1342,7 +1386,7 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
   window.addEventListener("dragover",function(e){ e.preventDefault(); });
   window.addEventListener("drop",function(e){ e.preventDefault(); dc=0; document.body.classList.remove("dropping"); if(e.dataTransfer) startFiles(e.dataTransfer.files); });
   // 처음 실행했는데 데이터가 하나도 없으면 현황 창을 띄워 '기록 가져오기' 안내
-  fetch("/api/status").then(r=>r.json()).then(function(s){ if(!s.has_data) showStatus(); }).catch(function(){});
+  fetch("/api/status").then(r=>r.json()).then(function(s){ if(!s.has_data) showStatus(); else scan(true); }).catch(function(){});
 })();
 </script>
 </body>

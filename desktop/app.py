@@ -18,7 +18,7 @@ from urllib.parse import unquote, urlparse
 
 import core
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.1.0"
 PORT_CANDIDATES = [8765, 8766, 8767, 8768, 0]
 
 
@@ -67,6 +67,8 @@ class Handler(SimpleHTTPRequestHandler):
         return self.rfile.read(n) if n else b""
 
     def do_GET(self):
+        if self.path.startswith("/api/scan"):
+            return self._json(core.scan_new_files())
         if self.path.startswith("/api/status"):
             st = core.status()
             st["version"] = APP_VERSION
@@ -84,9 +86,24 @@ class Handler(SimpleHTTPRequestHandler):
                 data = self._body()
                 print(f"[올리기] {fn}")
                 return self._json(core.preview(data, fn, slug=slug, date_iso=d))
+            if path == "/api/preview-path":
+                req = json.loads(self._body() or b"{}")
+                p = core.source_path(req["rel"])
+                print(f"[읽기] {req['rel']}")
+                return self._json(core.preview(p.read_bytes(), p.name, slug=req.get("slug") or None,
+                                               date_iso=req.get("date") or None))
+            if path == "/api/skip-file":
+                req = json.loads(self._body() or b"{}")
+                core.mark_imported(req["rel"], "skipped")
+                return self._json({"ok": True})
+            if path == "/api/open-source":
+                open_folder(core.SOURCE_DIR)
+                return self._json({"ok": True})
             if path == "/api/save":
                 req = json.loads(self._body() or b"{}")
                 r = core.save(req["token"], req["slug"], req["date"], req.get("tickers") or {})
+                if req.get("rel"):
+                    core.mark_imported(req["rel"], "saved", r["slug"], r["date"])
                 print(f"[저장] {core.BY_SLUG[r['slug']]['name']} · {r['date']}")
                 return self._json(r)
             if path == "/api/backup":
@@ -165,7 +182,9 @@ def main():
     print("=" * 60)
     print(f" Active ETF Tracker (PC) v{APP_VERSION}")
     print(f" 화면 주소 : {url}")
-    print(f" 데이터 폴더: {core.APP_DIR}")
+    print(f" 기준 폴더  : {core.BASE_DIR}")
+    print(f" 엑셀 폴더  : {core.SOURCE_DIR}")
+    print(f" 기록 폴더  : {core.APP_DIR}")
     print(" 이 검은 창을 닫으면 프로그램이 종료돼요.")
     print("=" * 60)
     if "--no-browser" not in sys.argv:
