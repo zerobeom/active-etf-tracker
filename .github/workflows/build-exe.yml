@@ -1,0 +1,45 @@
+# PC 프로그램(ActiveETF.exe) 만들기
+# Actions 탭 → "PC 프로그램(exe) 만들기" → Run workflow → 끝나면 아래 Artifacts에서 zip 다운로드
+name: PC 프로그램(exe) 만들기
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-exe.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 필요한 부품 설치
+        run: pip install -r desktop/requirements.txt
+
+      - name: exe 만들기
+        working-directory: desktop
+        run: >
+          pyinstaller --noconfirm --onefile --console --name ActiveETF
+          --add-data "web;web"
+          --collect-submodules FinanceDataReader
+          --collect-all curl_cffi
+          --collect-data yfinance
+          --hidden-import xlrd --hidden-import openpyxl --hidden-import lxml.html
+          app.py
+
+      - name: 동작 확인(파일 읽기 시험)
+        working-directory: desktop
+        run: python -c "import core; print('core ok', len(core.ETFS), 'ETF')"
+
+      - name: 완성된 exe 올리기
+        uses: actions/upload-artifact@v4
+        with:
+          name: ActiveETF-windows
+          path: desktop/dist/ActiveETF.exe
+          retention-days: 30
