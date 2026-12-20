@@ -1249,7 +1249,7 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
         if(slug) h["X-Slug"]=slug; if(date) h["X-Date"]=date;
         r=await (await fetch("/api/preview",{method:"POST",headers:h,body:f.buf})).json();
       }
-    }catch(e){ r={ok:false,error:"프로그램과 연결이 끊겼어요. 검은 창이 켜져 있는지 확인해 주세요."}; }
+    }catch(e){ r={ok:false,error:"프로그램과 연결이 끊겼어요. ActiveETF.exe를 다시 실행해 주세요."}; }
     CUR.res=r; render();
   }
   function skipBtns(left){
@@ -1355,9 +1355,14 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       `<table class="mtbl"><tr><th>ETF</th><th>마지막 자료</th><th style="text-align:right">저장된 날짜 수</th></tr>${rows}</table>`+
       `<div class="mtop" style="margin-top:12px">빨간 날짜는 4일 넘게 새 자료가 없다는 뜻이에요.</div>`+
       `<div class="mwarn" style="background:var(--panel2);border-color:var(--line);color:var(--text)"><b>GitHub 기존 기록 가져오기</b><br>예전 웹사이트(GitHub)에 쌓인 과거 기록을 한 번에 받아와요. 이미 있는 날짜는 건드리지 않아요.<div id="impMsg" style="margin-top:6px;color:var(--muted)">${esc(imp.msg||"")}</div></div>`+
-      `<div class="mbtns"><button class="upd" id="mData">📁 기록 폴더</button><button class="upd" id="mPerf">수익률 다시 계산</button><button class="upd" id="mImp" ${imp.running?"disabled":""}>GitHub 기록 가져오기</button><button class="upd primary" id="mOk">닫기</button></div>`);
+      `<div class="mbtns"><button class="upd" id="mQuit" title="프로그램을 완전히 끕니다">⏻ 프로그램 종료</button><button class="upd" id="mData">📁 기록 폴더</button><button class="upd" id="mPerf">수익률 다시 계산</button><button class="upd" id="mImp" ${imp.running?"disabled":""}>GitHub 기록 가져오기</button><button class="upd primary" id="mOk">닫기</button></div>`);
     document.getElementById("mOk").onclick=close;
     document.getElementById("mData").onclick=function(){ fetch("/api/open-folder",{method:"POST"}); };
+    document.getElementById("mQuit").onclick=async function(){
+      if(!confirm("프로그램을 종료할까요? (다시 쓰려면 ActiveETF.exe를 실행하세요)")) return;
+      try{ await fetch("/api/quit",{method:"POST"}); }catch(e){}
+      open(`<h3>프로그램을 종료했어요</h3><div class="mtop">이 브라우저 탭은 닫아도 돼요.</div>`);
+    };
     document.getElementById("mPerf").onclick=async function(){ await fetch("/api/refresh-perf",{method:"POST"}); this.textContent="계산 중… (1분쯤 뒤 새로고침)"; this.disabled=true; };
     document.getElementById("mImp").onclick=async function(){
       this.disabled=true; await fetch("/api/import",{method:"POST"});

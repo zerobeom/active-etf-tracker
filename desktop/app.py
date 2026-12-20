@@ -2,7 +2,7 @@
 Active ETF Tracker — PC 프로그램 실행 파일.
 
 실행하면 내 컴퓨터 안에서만 쓰는 작은 웹서버가 켜지고, 기본 브라우저에 화면이 열린다.
-검은 창(이 프로그램)을 닫으면 종료된다.
+작업 표시줄 오른쪽 아래(시계 옆) 아이콘 → "종료"로 끝낸다.
 """
 import json
 import os
@@ -16,9 +16,20 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+# 창 없이(--noconsole) 실행되면 print가 갈 곳이 없어서 오류가 나므로 로그 파일로 돌림
+if sys.stdout is None or sys.stderr is None:
+    try:
+        _base = Path(sys.executable).resolve().parent / "프로그램 데이터"
+        _base.mkdir(parents=True, exist_ok=True)
+        _log = open(_base / "log.txt", "a", encoding="utf-8", buffering=1)
+    except Exception:
+        _log = open(os.devnull, "w")
+    sys.stdout = sys.stdout or _log
+    sys.stderr = sys.stderr or _log
+
 import core
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.2.0"
 PORT_CANDIDATES = [8765, 8766, 8767, 8768, 0]
 
 
@@ -96,6 +107,9 @@ class Handler(SimpleHTTPRequestHandler):
                 req = json.loads(self._body() or b"{}")
                 core.mark_imported(req["rel"], "skipped")
                 return self._json({"ok": True})
+            if path == "/api/quit":
+                threading.Timer(0.5, quit_app).start()
+                return self._json({"ok": True})
             if path == "/api/open-source":
                 open_folder(core.SOURCE_DIR)
                 return self._json({"ok": True})
@@ -171,28 +185,78 @@ def already_running(port=8765):
         return False
 
 
+SERVER = None
+TRAY = None
+
+
+def quit_app():
+    print("[종료] 프로그램을 끝냅니다.")
+    try:
+        if TRAY:
+            TRAY.stop()
+    except Exception:
+        pass
+    try:
+        if SERVER:
+            SERVER.shutdown()
+    except Exception:
+        pass
+    os._exit(0)
+
+
+def run_tray(url):
+    """작업 표시줄 오른쪽 아래(시계 옆)에 아이콘을 띄운다. 실패하면 False."""
+    global TRAY
+    try:
+        import pystray
+        from PIL import Image
+    except Exception as e:
+        print("[아이콘] 트레이 아이콘을 쓸 수 없어요:", e)
+        return False
+    img = Image.open(web_dir() / "favicon.png")
+    menu = pystray.Menu(
+        pystray.MenuItem("화면 열기", lambda: webbrowser.open(url), default=True),
+        pystray.MenuItem("엑셀 폴더 열기", lambda: open_folder(core.SOURCE_DIR)),
+        pystray.MenuItem("기록 폴더 열기", lambda: open_folder(core.APP_DIR)),
+        pystray.Menu.SEPARATOR,
+        pystray.MenuItem("종료", lambda: quit_app()),
+    )
+    TRAY = pystray.Icon("ActiveETF", img, "Active ETF Tracker", menu)
+
+    def _setup(icon):
+        icon.visible = True
+        try:
+            icon.notify("시계 옆 아이콘을 눌러 화면을 열거나 종료할 수 있어요.", "Active ETF Tracker 실행 중")
+        except Exception:
+            pass
+    TRAY.run(setup=_setup)    # 여기서 '종료'를 누를 때까지 기다림
+    return True
+
+
 def main():
+    global SERVER
     if already_running():
         print("이미 실행 중이에요. 브라우저 화면을 다시 열게요.")
         webbrowser.open("http://127.0.0.1:8765/")
         return
     core.ensure_dirs()
-    srv = make_server()
-    url = f"http://127.0.0.1:{srv.server_address[1]}/"
+    SERVER = make_server()
+    url = f"http://127.0.0.1:{SERVER.server_address[1]}/"
     print("=" * 60)
-    print(f" Active ETF Tracker (PC) v{APP_VERSION}")
+    print(f" Active ETF Tracker (PC) v{APP_VERSION}  ·  {core.now_str()}")
     print(f" 화면 주소 : {url}")
     print(f" 기준 폴더  : {core.BASE_DIR}")
-    print(f" 엑셀 폴더  : {core.SOURCE_DIR}")
-    print(f" 기록 폴더  : {core.APP_DIR}")
-    print(" 이 검은 창을 닫으면 프로그램이 종료돼요.")
     print("=" * 60)
+    threading.Thread(target=SERVER.serve_forever, daemon=True).start()
     if "--no-browser" not in sys.argv:
         threading.Timer(0.8, lambda: webbrowser.open(url)).start()
-    try:
-        srv.serve_forever()
-    except KeyboardInterrupt:
-        pass
+    if "--no-tray" in sys.argv or not run_tray(url):
+        # 트레이를 못 쓰면 서버만 계속 돌림(화면의 '프로그램 종료' 버튼으로 끝낼 수 있음)
+        try:
+            threading.Event().wait()
+        except KeyboardInterrupt:
+            pass
+    quit_app()
 
 
 if __name__ == "__main__":
