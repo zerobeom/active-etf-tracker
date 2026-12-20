@@ -25,12 +25,12 @@ jobs:
       - name: exe 만들기
         working-directory: desktop
         run: >
-          pyinstaller --noconfirm --onefile --console --name ActiveETF --icon icon.ico
+          pyinstaller --noconfirm --onefile --noconsole --name ActiveETF --icon icon.ico
           --add-data "web;web"
           --collect-submodules FinanceDataReader
           --collect-all curl_cffi
           --collect-data yfinance
-          --hidden-import xlrd --hidden-import openpyxl --hidden-import lxml.html
+          --hidden-import xlrd --hidden-import openpyxl --hidden-import lxml.html --hidden-import pystray._win32
           app.py
 
       - name: 동작 확인(파일 읽기 시험)
