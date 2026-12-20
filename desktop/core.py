@@ -480,10 +480,13 @@ def preview(content: bytes, filename: str, slug: str = None, date_iso: str = Non
     if prev:
         bridge_keys(cur, prev)
     ch = diff(cur, prev)
-    same = bool(prev) and not any(ch.values()) and \
-        {h["key"]: h["shares"] for h in cur if not h["is_cash"]} == {h["key"]: h["shares"] for h in prev if not h["is_cash"]}
+    # 수량이 그대로인 건 매니저가 매매를 안 한 정상적인 날일 수 있어요.
+    # 수량뿐 아니라 '비중'까지 전부 똑같을 때만(= 같은 파일을 두 번 받았을 가능성) 경고해요.
+    def _sig(hs):
+        return {h["key"]: (h["shares"], round(h["weight"] or 0, 2)) for h in hs}
+    same = bool(prev) and not any(ch.values()) and _sig(cur) == _sig(prev)
     if same:
-        warnings.append(f"직전 자료({prev_date})와 보유 수량이 완전히 같아요. 같은 날 파일을 두 번 받은 건 아닌지 확인해 주세요.")
+        warnings.append(f"직전 자료({prev_date})와 수량·비중이 모두 똑같아요. 같은 날 파일을 두 번 받은 건 아닌지 확인해 주세요.")
 
     token = f"{datetime.now().timestamp():.6f}"
     PENDING.clear()
