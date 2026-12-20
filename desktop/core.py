@@ -49,7 +49,8 @@ GITHUB_ZIPS = [
 # match: 파일명/파일 내용에서 이 ETF를 알아보는 단서
 # kind : 엑셀 형식(samsung / sol / time / tiger / rise)
 ETFS = [
-    {"slug": "us-nasdaq", "folder": "KoAct미국나스닥성장기업액티브", "kind": "samsung", "ticker": "0015B0", "fid": "2ETFQ1",
+    {"slug": "us-nasdaq", "site": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFQ1&gijunYMD=20261218", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFQ1&gijunYMD={ymd}", "save_as": "KoAct_미국나스닥성장기업액티브_{ymd}.xls",
+     "folder": "KoAct미국나스닥성장기업액티브", "kind": "samsung", "ticker": "0015B0", "fid": "2ETFQ1",
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US", "provider": "samsung", "usd_price": True,
      "match": ["나스닥성장", "미국나스닥성장기업"],
@@ -57,7 +58,8 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "sol-nexttech", "folder": "SOL 미국넥스트테크TOP10액티브", "kind": "sol", "ticker": "0118S0", "fid": "211099",
+    {"slug": "sol-nexttech", "site": "https://www.soletf.co.kr/ko/fund/etf/211099?tabIndex=3#none", "excel": None, "save_as": None,
+     "folder": "SOL 미국넥스트테크TOP10액티브", "kind": "sol", "ticker": "0118S0", "fid": "211099",
      "name": "SOL 미국넥스트테크TOP10액티브", "issuer": "신한자산운용",
      "start": "2025-10-28", "region": "US", "provider": "sol", "usd_price": True,
      "match": ["넥스트테크", "NEXTTECH"],
@@ -65,24 +67,28 @@ ETFS = [
          {"k": "b1", "label": "나스닥종합", "sym": ["IXIC", "YAHOO:^IXIC"]},
          {"k": "b2", "label": "나스닥100", "sym": ["YAHOO:^NDX", "NDX"]},
      ]},
-    {"slug": "time-sp500", "folder": "TIME 미국S&P500액티브", "kind": "time", "ticker": "426020", "fid": "5",
+    {"slug": "time-sp500", "site": "https://timeetf.co.kr/m11_view.php?idx=5", "excel": "https://timeetf.co.kr/pdf_excel.php?idx=5&cate=&pdfDate={iso}", "save_as": "TIME_미국SP500액티브_{ymd}.xlsx",
+     "folder": "TIME 미국S&P500액티브", "kind": "time", "ticker": "426020", "fid": "5",
      "name": "TIME 미국S&P500액티브", "issuer": "타임폴리오자산운용",
      "start": "2022-05-11", "region": "US", "provider": "time", "usd_price": True,
      "match": ["S&P500", "SP500", "S&P 500", "S＆P500"],
      "benchmarks": [
          {"k": "b1", "label": "S&P500", "sym": ["US500", "YAHOO:^GSPC"]},
      ]},
-    {"slug": "tiger-koreatech", "folder": "TIGER 코리아테크액티브", "kind": "tiger", "ticker": "471780", "fid": "KR7471780007",
+    {"slug": "tiger-koreatech", "site": "https://investments.miraeasset.com/tigeretf/ko/product/search/detail/index.do?ksdFund=KR7471780007", "excel": None, "save_as": None,
+     "folder": "TIGER 코리아테크액티브", "kind": "tiger", "ticker": "471780", "fid": "KR7471780007",
      "name": "TIGER 코리아테크액티브", "issuer": "미래에셋자산운용",
      "start": "2023-11-28", "region": "KR", "provider": "tiger",
      "match": ["코리아테크", "TIGER", "미래에셋"],
      "benchmarks": [{"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]}]},
-    {"slug": "rise-strategy", "folder": "RISE 코리아전략산업액티브", "kind": "rise", "ticker": "0151P0", "fid": "KR70151P0002",
+    {"slug": "rise-strategy", "site": "https://www.riseetf.co.kr/prod/finderDetail/44K0", "excel": None, "save_as": None,
+     "folder": "RISE 코리아전략산업액티브", "kind": "rise", "ticker": "0151P0", "fid": "KR70151P0002",
      "name": "RISE 코리아전략산업액티브", "issuer": "KB자산운용",
      "start": "2026-01-20", "region": "KR", "provider": "rise",
      "match": ["전략산업", "44K0", "RISE"],
      "benchmarks": [{"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]}]},
-    {"slug": "kr-valueup", "folder": "KoAct코리아밸류업액티브", "kind": "samsung", "ticker": "495230", "fid": "2ETFP3",
+    {"slug": "kr-valueup", "site": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFP3&gijunYMD=20261218", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFP3&gijunYMD={ymd}", "save_as": "KoAct_코리아밸류업액티브_{ymd}.xls",
+     "folder": "KoAct코리아밸류업액티브", "kind": "samsung", "ticker": "495230", "fid": "2ETFP3",
      "name": "KoAct 코리아밸류업액티브", "issuer": "삼성액티브자산운용",
      "start": "2024-11-04", "region": "KR", "provider": "samsung",
      "match": ["밸류업", "VALUEUP"],
@@ -457,8 +463,8 @@ def preview(content: bytes, filename: str, slug: str = None, date_iso: str = Non
     d = date.fromisoformat(date_iso)
     if d.weekday() >= 5:
         warnings.append(f"{date_iso}은(는) {'토' if d.weekday()==5 else '일'}요일이에요. 운용사 기준일이 주말로 찍힌 건지 확인해 주세요.")
-    if d > date.today() + timedelta(days=4):
-        warnings.append("미래 날짜예요. 날짜를 확인해 주세요.")
+    if d > date.today():
+        warnings.append("오늘 이후 날짜예요. 운용사가 '다음 영업일(적용일)' 기준으로 표시한 건 아닌지 확인하고, 장 마감일로 맞춰 주세요.")
     if date_iso < etf["start"]:
         warnings.append(f"상장일({etf['start']})보다 이른 날짜예요.")
     dates = existing_dates(slug)
@@ -684,7 +690,9 @@ def status():
     out = []
     for e in ETFS:
         d = existing_dates(e["slug"])
-        out.append({"slug": e["slug"], "name": e["name"], "last": d[-1] if d else None, "count": len(d)})
+        out.append({"slug": e["slug"], "name": e["name"], "last": d[-1] if d else None, "count": len(d),
+                    "missing": missing_weekdays(d, e["start"]),
+                    "site": e.get("site"), "direct": bool(e.get("excel")), "folder": e["folder"]})
     return {"data_dir": str(APP_DIR), "source_dir": str(SOURCE_DIR), "etfs": out,
             "has_data": any(x["count"] for x in out)}
 
@@ -820,3 +828,23 @@ def mark_imported(rel: str, status: str, slug=None, date_iso=None):
         rec.update({"status": status, "slug": slug, "date": date_iso, "at": now_str()})
         done[rel] = rec
         write_json(IMPORTED_FILE, done)
+
+
+# ── 빠진 날짜 ────────────────────────────────────────────────
+KR_HOLIDAYS = {"2026-12-25", "2026-12-31", "2027-01-01"}   # 장이 안 열리는 날(필요하면 추가)
+MISSING_WINDOW_DAYS = 45
+
+
+def missing_weekdays(dates: list, start_iso: str):
+    """최근 45일 안에서 자료가 없는 평일 목록(중간에 빠진 날 포함, 위 휴장일 제외)."""
+    now = datetime.now()
+    end = now.date() if now.hour >= 18 else now.date() - timedelta(days=1)
+    d = max(date.fromisoformat(start_iso), end - timedelta(days=MISSING_WINDOW_DAYS))
+    have = set(dates)
+    out = []
+    while d <= end:
+        iso = d.isoformat()
+        if d.weekday() < 5 and iso not in have and iso not in KR_HOLIDAYS:
+            out.append(iso)
+        d += timedelta(days=1)
+    return out

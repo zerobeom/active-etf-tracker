@@ -29,7 +29,7 @@ if sys.stdout is None or sys.stderr is None:
 
 import core
 
-APP_VERSION = "1.2.0"
+APP_VERSION = "1.4.0"
 PORT_CANDIDATES = [8765, 8766, 8767, 8768, 0]
 
 

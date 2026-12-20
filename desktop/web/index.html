@@ -59,6 +59,16 @@
   .mtbl td,.mtbl th{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left}
   .mtbl th{color:var(--muted);font-weight:600;font-size:11.5px}
   .stale{color:var(--out);font-weight:600}
+  .lcard{border:1px solid var(--line);border-radius:11px;padding:11px 12px;margin:8px 0}
+  .lcard .lh{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+  .lcard .ln{font-weight:700;font-size:13.5px}
+  .lcard .lm{font-size:11.5px;color:var(--muted)}
+  .lcard .la{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .lcard .la .upd{font-size:12px;padding:6px 11px;text-decoration:none;display:inline-block}
+  .lcard .la input[type=date]{font:inherit;font-size:12px;padding:5px 7px;border:1px solid var(--line);border-radius:8px}
+  .lcard .ld{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6;word-break:keep-all}
+  .lcard .lr{font-size:12px;margin-top:6px;color:#0B6B4B}
+  .mbox.wide{max-width:760px}
   .dropping::after{content:"여기에 놓으면 올라가요";position:fixed;inset:12px;border:3px dashed var(--accent);border-radius:16px;
     background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;z-index:300}
 
@@ -308,7 +318,7 @@
       <span class="eyebrow">Active ETF · 일별 포트폴리오 추적</span>
       <h1 id="etfTitle">미국나스닥성장기업액티브<span class="code num">0015B0</span></h1>
       <div class="listdate" id="listDate"></div>
-      <div class="updwrap" id="updWrap"><button id="scanBtn" class="upd primary" type="button">🔄 새 파일 불러오기</button> <button id="uploadBtn" class="upd" type="button">📥 파일 직접 올리기</button> <button id="statusBtn" class="upd" type="button">📋 ETF별 현황</button> <button id="folderBtn" class="upd" type="button">📂 엑셀 폴더</button> <button id="backupBtn" class="upd" type="button">💾 백업</button><input type="file" id="fileInput" multiple accept=".xls,.xlsx,.html,.htm" hidden><span id="updHint" class="updhint"></span></div>
+      <div class="updwrap" id="updWrap"><button id="scanBtn" class="upd primary" type="button">🔄 새 파일 불러오기</button> <button id="linksBtn" class="upd" type="button">🔗 구성종목 받기</button> <button id="uploadBtn" class="upd" type="button">📥 파일 직접 올리기</button> <button id="statusBtn" class="upd" type="button">📋 ETF별 현황</button> <button id="folderBtn" class="upd" type="button">📂 엑셀 폴더</button> <button id="backupBtn" class="upd" type="button">💾 백업</button><input type="file" id="fileInput" multiple accept=".xls,.xlsx,.html,.htm" hidden><span id="updHint" class="updhint"></span></div>
       <div class="updnote" id="updNote">운용사에서 받은 엑셀을 <b>ETF 구성종목 데이터</b>의 ETF별 폴더에 넣고 <b>🔄 새 파일 불러오기</b>를 누르세요. 이 창에 파일을 끌어다 놓아도 돼요.</div>
       <div class="updstamp" id="lastUpd"></div>
       <button id="logoutBtn" type="button" class="upd" style="display:none;margin-top:8px">로그아웃</button>
@@ -1212,16 +1222,17 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
 <script>
 // ── PC 프로그램: 엑셀 올리기 ─────────────────────────────────────────────
 (function(){
-  var QUEUE=[], CUR=null, LAST=null;
+  var QUEUE=[], CUR=null, LAST=null, AUTO=false;
   var mback=document.getElementById("mback"), mbox=document.getElementById("mbox");
   var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});};
   var DOW=["일","월","화","수","목","금","토"];
   var dow=function(iso){ try{ return DOW[new Date(iso+"T00:00:00").getDay()]; }catch(e){ return ""; } };
-  function open(html){ mbox.innerHTML=html; mback.classList.add("show"); }
+  function open(html,wide){ mbox.innerHTML=html; mbox.classList.toggle("wide",!!wide); mback.classList.add("show"); }
   function close(){ mback.classList.remove("show"); mbox.innerHTML=""; }
   mback.addEventListener("click",function(e){ if(e.target===mback && !CUR) close(); });
 
   function startFiles(files){
+    AUTO=false;
     QUEUE=Array.prototype.slice.call(files||[]).filter(function(f){return f&&f.size;}).map(function(f){return {file:f,name:f.name};});
     if(!QUEUE.length) return;
     LAST=null; next();
@@ -1291,11 +1302,13 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       `<div class="mbtns">${skipBtns(left)}<button class="upd primary" id="mSave">저장</button></div>`;
     open(html);
     bindSkip();
+    if(AUTO && !(r.warnings&&r.warnings.length) && !(r.missing_tickers&&r.missing_tickers.length)){ doSave(); return; }
     document.getElementById("mSlug").onchange=function(){ doPreview(this.value, document.getElementById("mDate").value); };
     document.getElementById("mDate").onchange=function(){ doPreview(document.getElementById("mSlug").value, this.value); };
     document.getElementById("mSave").onclick=doSave;
   }
   async function doSave(){
+    if(!document.getElementById("mSave")) return;
     var r=CUR.res, slug=document.getElementById("mSlug").value, date=document.getElementById("mDate").value;
     var tk={}; document.querySelectorAll(".mTk").forEach(function(i){ if(i.value.trim()) tk[i.getAttribute("data-name")]=i.value.trim(); });
     var btn=document.getElementById("mSave"); btn.disabled=true; btn.textContent="저장 중…";
@@ -1337,9 +1350,39 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
     open(`<h3>새 엑셀 ${s.files.length}개를 찾았어요</h3><div class="sub">${esc(s.source_dir)}</div>`+
       `<table class="mtbl"><tr><th>폴더</th><th>파일</th></tr>${rows}</table>`+
       `<div class="mtop" style="margin-top:10px">하나씩 확인 창이 뜨고, 저장한 파일은 다음부터 다시 묻지 않아요.</div>`+
+      `<label style="display:flex;gap:6px;align-items:center;font-size:12.5px;margin-top:8px"><input type="checkbox" id="mAuto" ${s.files.length>3?"checked":""}> 경고가 없는 파일은 확인 없이 바로 저장 (경고가 있는 파일만 확인 창이 떠요)</label>`+
       `<div class="mbtns"><button class="upd" id="mLater">나중에</button><button class="upd primary" id="mGo">불러오기</button></div>`);
     document.getElementById("mLater").onclick=close;
-    document.getElementById("mGo").onclick=function(){ startPaths(s.files); };
+    document.getElementById("mGo").onclick=function(){ AUTO=document.getElementById("mAuto").checked; startPaths(s.files); };
+  }
+
+  // 구성종목 받기 창
+  var md=function(iso){ return iso.slice(5).replace("-","/"); };
+  async function showLinks(){
+    var s; try{ s=await (await fetch("/api/status")).json(); }catch(e){ return; }
+    var cards=s.etfs.map(function(e){
+      var miss=e.missing||[], def=miss.length?miss[miss.length-1]:(e.last||"");
+      var act=e.direct
+        ? `<input type="date" id="d_${e.slug}" value="${def}"><a class="upd" href="#" data-open="${e.slug}">이 날짜 엑셀 받기 ↗</a>`
+        : `<a class="upd" href="${esc(e.site)}" target="_blank" rel="noopener">사이트 열기 ↗</a>`;
+      return `<div class="lcard"><div class="lh"><span class="ln">${esc(e.name)}</span><span class="lm">마지막 자료 <b>${e.last?md(e.last)+"("+dow(e.last)+")":"없음"}</b> · 빠진 평일 <b class="${miss.length?"stale":""}">${miss.length}일</b></span></div>`+
+        `<div class="la">${act}</div>`+
+        (miss.length?`<div class="ld">빠진 날짜: ${miss.map(md).join(", ")}</div>`:"")+
+        `<div class="lr" id="r_${e.slug}"></div></div>`;
+    }).join("");
+    open(`<h3>구성종목 받기</h3><div class="sub">받은 엑셀은 <b>ETF 구성종목 데이터</b>의 해당 ETF 폴더에 넣고 <b>🔄 새 파일 불러오기</b>를 누르세요.<br>삼성(KoAct)·TIME은 날짜를 고르면 그날 엑셀이 바로 받아져요. 빠진 날짜는 최근 45일 기준이고, 연말 휴장일 외의 공휴일은 따로 빼지 않았어요.</div>`+
+      cards+`<div class="mbtns"><button class="upd" id="mScanNow">🔄 새 파일 불러오기</button><button class="upd primary" id="mOk">닫기</button></div>`, true);
+    document.getElementById("mOk").onclick=close;
+    document.getElementById("mScanNow").onclick=function(){ scan(false); };
+    var S={}; s.etfs.forEach(function(e){ S[e.slug]=e; });
+    mbox.querySelectorAll("[data-open]").forEach(function(a){
+      a.onclick=function(ev){ ev.preventDefault(); var sl=a.getAttribute("data-open"), v=document.getElementById("d_"+sl).value;
+        if(!v) return; var ymd=v.replace(/-/g,"");
+        var u=(sl==="time-sp500")?`https://timeetf.co.kr/pdf_excel.php?idx=5&cate=&pdfDate=${v}`:`https://www.samsungactive.co.kr/excel_pdf.do?fId=${sl==="us-nasdaq"?"2ETFQ1":"2ETFP3"}&gijunYMD=${ymd}`;
+        window.open(u,"_blank");
+        document.getElementById("r_"+sl).textContent="브라우저 다운로드 폴더에 저장돼요 → "+S[sl].folder+" 폴더로 옮겨주세요.";
+      };
+    });
   }
 
   // 현황 창
@@ -1379,6 +1422,7 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
   document.getElementById("statusBtn").onclick=showStatus;
   document.getElementById("folderBtn").onclick=function(){ fetch("/api/open-source",{method:"POST"}); };
   document.getElementById("scanBtn").onclick=function(){ scan(false); };
+  document.getElementById("linksBtn").onclick=showLinks;
   document.getElementById("backupBtn").onclick=async function(){
     var h=document.getElementById("updHint"); h.textContent="백업 중…";
     var r=await (await fetch("/api/backup",{method:"POST"})).json();
