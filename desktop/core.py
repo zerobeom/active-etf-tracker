@@ -40,16 +40,11 @@ IMPORTED_FILE = APP_DIR / "imported_files.json"  # 이미 읽은 엑셀 목록
 OLD_APP_DIR = Path.home() / "Documents" / "ActiveETF"   # v1.0.0 저장 위치(있으면 옮겨옴)
 EXCEL_EXT = (".xls", ".xlsx", ".htm", ".html")
 
-GITHUB_ZIPS = [
-    "https://codeload.github.com/zerobeom/active-etf-tracker/zip/refs/heads/main",
-    "https://github.com/zerobeom/active-etf-tracker/archive/refs/heads/main.zip",
-]
-
 # ── 추적 ETF 6종 ─────────────────────────────────────────────────────────
 # match: 파일명/파일 내용에서 이 ETF를 알아보는 단서
 # kind : 엑셀 형식(samsung / sol / time / tiger / rise)
 ETFS = [
-    {"slug": "us-nasdaq", "site": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFQ1&gijunYMD=20261218", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFQ1&gijunYMD={ymd}", "save_as": "KoAct_미국나스닥성장기업액티브_{ymd}.xls",
+    {"slug": "us-nasdaq", "site": "https://www.samsungactive.co.kr/", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFQ1&gijunYMD={ymd}", "save_as": "KoAct_미국나스닥성장기업액티브_{ymd}.xls",
      "folder": "KoAct미국나스닥성장기업액티브", "kind": "samsung", "ticker": "0015B0", "fid": "2ETFQ1",
      "name": "KoAct 미국나스닥성장기업액티브", "issuer": "삼성액티브자산운용",
      "start": "2025-02-25", "region": "US", "provider": "samsung", "usd_price": True,
@@ -87,7 +82,7 @@ ETFS = [
      "start": "2026-01-20", "region": "KR", "provider": "rise",
      "match": ["전략산업", "44K0", "RISE"],
      "benchmarks": [{"k": "b1", "label": "코스피", "sym": ["KS11", "KOSPI"]}]},
-    {"slug": "kr-valueup", "site": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFP3&gijunYMD=20261218", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFP3&gijunYMD={ymd}", "save_as": "KoAct_코리아밸류업액티브_{ymd}.xls",
+    {"slug": "kr-valueup", "site": "https://www.samsungactive.co.kr/", "excel": "https://www.samsungactive.co.kr/excel_pdf.do?fId=2ETFP3&gijunYMD={ymd}", "save_as": "KoAct_코리아밸류업액티브_{ymd}.xls",
      "folder": "KoAct코리아밸류업액티브", "kind": "samsung", "ticker": "495230", "fid": "2ETFP3",
      "name": "KoAct 코리아밸류업액티브", "issuer": "삼성액티브자산운용",
      "start": "2024-11-04", "region": "KR", "provider": "samsung",
@@ -695,7 +690,7 @@ def status():
         d = existing_dates(e["slug"])
         out.append({"slug": e["slug"], "name": e["name"], "last": d[-1] if d else None, "count": len(d),
                     "missing": missing_weekdays(d, e["start"]),
-                    "site": e.get("site"), "direct": bool(e.get("excel")), "folder": e["folder"]})
+                    "site": e.get("site"), "direct": bool(e.get("excel")), "excel": e.get("excel"), "folder": e["folder"]})
     return {"data_dir": str(APP_DIR), "source_dir": str(SOURCE_DIR), "etfs": out,
             "has_data": any(x["count"] for x in out)}
 
@@ -705,44 +700,6 @@ def backup():
     base = BACKUP_DIR / f"ActiveETF_backup_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
     path = shutil.make_archive(str(base), "zip", root_dir=str(APP_DIR), base_dir="data")
     return {"ok": True, "path": path}
-
-
-def import_from_github(progress=print):
-    """GitHub 저장소(공개)에 쌓인 과거 기록을 내려받아 data 폴더에 넣는다. 이미 있는 날짜는 건드리지 않음."""
-    import requests
-    progress("GitHub에서 기존 기록 내려받는 중… (1~3분)")
-    last = None
-    for url in GITHUB_ZIPS:
-        try:
-            r = requests.get(url, timeout=600)
-            r.raise_for_status()
-            break
-        except Exception as e:
-            last = e
-    else:
-        raise last
-    zf = zipfile.ZipFile(io.BytesIO(r.content))
-    added = 0
-    for info in zf.infolist():
-        parts = info.filename.split("/")
-        # active-etf-tracker-main/data/{slug}/...
-        if len(parts) < 4 or parts[1] != "data" or parts[2] not in BY_SLUG or info.is_dir():
-            continue
-        rel = Path(*parts[2:])
-        if rel.parts[1:2] != ("snapshots",) and rel.name != "perf.json":
-            continue
-        dest = DATA / rel
-        if dest.exists():
-            continue
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(zf.read(info))
-        added += 1
-    with _lock:
-        for e in ETFS:
-            rebuild_latest(e["slug"])
-        write_etfs_json()
-    progress(f"기존 기록 {added}개 파일을 가져왔어요.")
-    return {"ok": True, "added": added}
 
 
 def ensure_dirs():

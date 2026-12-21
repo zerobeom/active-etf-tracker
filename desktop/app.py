@@ -29,7 +29,7 @@ if sys.stdout is None or sys.stderr is None:
 
 import core
 
-APP_VERSION = "1.4.1"
+APP_VERSION = "1.5.1"
 PORT_CANDIDATES = [8765, 8766, 8767, 8768, 0]
 
 
@@ -38,7 +38,6 @@ def web_dir() -> Path:
     return base / "web"
 
 
-IMPORT_STATE = {"running": False, "msg": ""}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -83,7 +82,6 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path.startswith("/api/status"):
             st = core.status()
             st["version"] = APP_VERSION
-            st["import"] = IMPORT_STATE
             return self._json(st)
         return super().do_GET()
 
@@ -127,10 +125,6 @@ class Handler(SimpleHTTPRequestHandler):
             if path == "/api/open-folder":
                 open_folder(core.APP_DIR)
                 return self._json({"ok": True, "path": str(core.APP_DIR)})
-            if path == "/api/import":
-                if not IMPORT_STATE["running"]:
-                    threading.Thread(target=run_import, daemon=True).start()
-                return self._json({"ok": True})
             if path == "/api/refresh-perf":
                 threading.Thread(target=core.refresh_all_perf, daemon=True).start()
                 return self._json({"ok": True})
@@ -138,22 +132,6 @@ class Handler(SimpleHTTPRequestHandler):
         except Exception as e:
             traceback.print_exc()
             return self._json({"ok": False, "error": str(e)}, 200)
-
-
-def run_import():
-    IMPORT_STATE.update(running=True, msg="GitHub에서 기존 기록을 내려받는 중… (1~3분)")
-    try:
-        def prog(m):
-            print("[가져오기]", m)
-            IMPORT_STATE["msg"] = m
-        r = core.import_from_github(prog)
-        IMPORT_STATE["msg"] = f"완료: {r['added']}개 파일을 가져왔어요."
-        core.refresh_all_perf()
-    except Exception as e:
-        IMPORT_STATE["msg"] = f"실패: {e}"
-        print("[가져오기] 실패:", e)
-    finally:
-        IMPORT_STATE["running"] = False
 
 
 def open_folder(p: Path):
