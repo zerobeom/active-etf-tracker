@@ -69,6 +69,11 @@
   .lcard .ld{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6;word-break:keep-all}
   .lcard .lr{font-size:12px;margin-top:6px;color:#0B6B4B}
   .mbox.wide{max-width:760px}
+  .lcard.fresh{border-color:#9FD9C1;background:#F1FAF5}
+  .lcard.behind{border-color:#F3C9A6;background:#FFF8F1}
+  .lbadge{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:8px;vertical-align:2px}
+  .lcard.fresh .lbadge{background:#D3F0E2;color:#0B6B4B}
+  .lcard.behind .lbadge{background:#FBE2CC;color:#8A3B00}
   .dropping::after{content:"여기에 놓으면 올라가요";position:fixed;inset:12px;border:3px dashed var(--accent);border-radius:16px;
     background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;z-index:300}
 
@@ -1364,12 +1369,14 @@ var AUTH_HASH = "3d9cdb2915404a53f63bd31a158685e1ef6e6e9902bc486ba097b897abe8302
       var miss=e.missing||[], def=miss.length?miss[miss.length-1]:(e.last||"");
       var act=`<a class="upd" href="${esc(e.site)}" target="_blank" rel="noopener">공식 홈페이지 ↗</a>`+
         (e.direct?`<span class="lm" style="margin-left:6px">또는</span><input type="date" id="d_${e.slug}" value="${def}"><a class="upd primary" href="#" data-open="${e.slug}">엑셀 바로 받기 ↗</a>`:"");
-      return `<div class="lcard"><div class="lh"><span class="ln">${esc(e.name)}</span><span class="lm">마지막 자료 <b>${e.last?md(e.last)+"("+dow(e.last)+")":"없음"}</b> · 빠진 평일 <b class="${miss.length?"stale":""}">${miss.length}일</b></span></div>`+
+      var st=miss.length?"behind":"fresh";
+      var badge=miss.length?`<span class="lbadge">⚠ ${miss.length}일 빠짐</span>`:`<span class="lbadge">✓ 최신</span>`;
+      return `<div class="lcard ${st}"><div class="lh"><span class="ln">${esc(e.name)}${badge}</span><span class="lm">마지막 자료 <b>${e.last?md(e.last)+"("+dow(e.last)+")":"없음"}</b> · 빠진 평일 <b class="${miss.length?"stale":""}">${miss.length}일</b></span></div>`+
         `<div class="la">${act}</div>`+
         (miss.length?`<div class="ld">빠진 날짜: ${miss.map(md).join(", ")}</div>`:"")+
         `<div class="lr" id="r_${e.slug}"></div></div>`;
     }).join("");
-    open(`<h3>구성종목 받기</h3><div class="sub">받은 엑셀은 <b>ETF 구성종목 데이터</b>의 해당 ETF 폴더에 넣고 <b>🔄 새 파일 불러오기</b>를 누르세요.<br>모든 ETF는 <b>공식 홈페이지</b>에서 받을 수 있고, <b>KoAct 2종·TIME</b>은 날짜를 골라 <b>엑셀 바로 받기</b>도 돼요. 빠진 날짜는 최근 45일 기준이고, 연말 휴장일 외의 공휴일은 따로 빼지 않았어요.</div>`+
+    open(`<h3>구성종목 받기</h3><div class="sub">받은 엑셀은 <b>ETF 구성종목 데이터</b>의 해당 ETF 폴더에 넣고 <b>🔄 새 파일 불러오기</b>를 누르세요.<br><span style="color:#0B6B4B;font-weight:700">초록 = 최신</span>, <span style="color:#8A3B00;font-weight:700">주황 = 빠진 날짜 있음</span>. 모든 ETF는 <b>공식 홈페이지</b>에서 받을 수 있고, <b>KoAct 2종·TIME</b>은 날짜를 골라 <b>엑셀 바로 받기</b>도 돼요. 빠진 날짜는 최근 45일 기준이고, 연말 휴장일 외의 공휴일은 따로 빼지 않았어요.</div>`+
       cards+`<div class="mbtns"><button class="upd" id="mScanNow">🔄 새 파일 불러오기</button><button class="upd primary" id="mOk">닫기</button></div>`, true);
     document.getElementById("mOk").onclick=close;
     document.getElementById("mScanNow").onclick=function(){ scan(false); };
