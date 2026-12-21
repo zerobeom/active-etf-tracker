@@ -238,13 +238,42 @@ def find_date_in_rows(raw, upto):
 
 
 def date_from_filename(fn: str):
-    m = re.search(r"(20\d{2})[-_.]?(\d{2})[-_.]?(\d{2})", fn or "")
-    if not m:
-        return None
-    try:
-        return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).isoformat()
-    except ValueError:
-        return None
+    """파일 이름에서 날짜 찾기. 예) 20261218, 2026-12-18, 2026.12.18, 2026년 12월 18일,
+    26.12.18, 261218, 12-18, 1218, 12월 18일 (연도가 없으면 올해, 미래가 되면 작년으로)."""
+    from pathlib import PurePath
+    name = PurePath(fn or "").stem
+    name = re.sub(r"\(\d{1,2}\)$", "", name.strip())      # 다운로드 중복 표시 '(1)' 제거
+
+    def ok(y, m, d):
+        try:
+            return date(int(y), int(m), int(d)).isoformat()
+        except ValueError:
+            return None
+
+    # 1) 연도 4자리: 20261218 / 2026-12-18 / 2026.12.18 / 2026_12_18 / 2026년 12월 18일
+    for m in re.finditer(r"(?<!\d)(20\d{2})\s*[-_.년/ ]?\s*(\d{1,2})\s*[-_.월/ ]?\s*(\d{1,2})(?!\d)", name):
+        r = ok(*m.groups())
+        if r:
+            return r
+    # 2) 연도 2자리: 26.12.18 / 26-12-18 / 261218
+    for m in re.finditer(r"(?<![\dA-Za-z])(\d{2})[-_.]?(\d{2})[-_.]?(\d{2})(?![\dA-Za-z])", name):
+        y, mo, d = m.groups()
+        if 20 <= int(y) <= 49:
+            r = ok("20" + y, mo, d)
+            if r:
+                return r
+    # 3) 연도 없음: 12-18 / 12.18 / 1218 / 12월 18일
+    today = date.today()
+    for m in re.finditer(r"(?<![\dA-Za-z])(\d{1,2})\s*(?:[-_.월/]\s*)?(\d{1,2})일?(?![\dA-Za-z])", name):
+        mo, d = m.groups()
+        if len(mo + d) < 3:
+            continue
+        r = ok(today.year, mo, d)
+        if r:
+            if r > today.isoformat():
+                r = ok(today.year - 1, mo, d) or r
+            return r
+    return None
 
 
 # ── ETF 알아보기 ──────────────────────────────────────────────────────────
@@ -454,7 +483,7 @@ def preview(content: bytes, filename: str, slug: str = None, date_iso: str = Non
     if auto_slug and slug != auto_slug:
         warnings.append(f"파일은 '{BY_SLUG[auto_slug]['name']}' 같아 보이는데 다른 ETF로 저장하려고 해요.")
     if not auto_date:
-        warnings.append("파일에서 날짜를 못 찾아서 오늘 날짜로 넣었어요. 맞는 날짜인지 꼭 확인해 주세요.")
+        warnings.append("파일 안에도, 파일 이름에도 날짜가 없어서 오늘 날짜로 넣었어요. 맞는 날짜로 고쳐 주세요. (파일 이름에 20261218처럼 날짜를 넣어두면 다음부터 자동으로 찾아요)")
     d = date.fromisoformat(date_iso)
     if d.weekday() >= 5:
         warnings.append(f"{date_iso}은(는) {'토' if d.weekday()==5 else '일'}요일이에요. 운용사 기준일이 주말로 찍힌 건지 확인해 주세요.")
